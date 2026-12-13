@@ -42,14 +42,14 @@
 
 ## 3. 玄戒 `XRING O1` 开源配套驱动与固件独立轨
 
-配合双组织架构，维护者 `@Hi-Jiajun` 同步公开了零厂商闭源二进制的纯源码内核模块、操作系统中立用户态驱动、开源固件工具及设备树伴生仓库（`v0.1.0`）：
+配合双组织架构，维护者 `@Hi-Jiajun` 同步公开了零厂商闭源二进制的纯源码内核模块、操作系统中立用户态驱动与开源固件工具（K/U/F 三仓当前为 `v0.1.0`）以及独立设备树仓（当前为 `v0.2.0`）：
 
 | 公开伴生仓库 | 许可证 | 核心定位与覆盖范围 |
 | :--- | :--- | :--- |
-| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Linux 6.18 XRING O1 纯源码内核驱动模块、`6.18.32-4k` 零 KMI 漂移补丁、同源分支找回模块与 KUnit / L1-L3 离线验证门禁。 |
-| [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 跨系统用户态硬件驱动集合（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi` 与严格 IPC 隔离的 `modem-gpl2`）。 |
-| [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零原厂闭源二进制的开源固件工具链、安全校验器与协处理器构建脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）。 |
-| [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 小米 15S Pro 纯文本设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈。 |
+| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Linux 6.18 XRING O1 纯源码内核驱动模块、`6.18.32-4k` 零 KMI 漂移补丁、同源分支找回模块与 KUnit / L1-L3 离线验证门禁（`v0.1.0`）。 |
+| [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 跨系统用户态硬件驱动集合（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi` 与严格 IPC 隔离的 `modem-gpl2`；`v0.1.0`）。 |
+| [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零原厂闭源二进制的开源固件工具链、安全校验器与协处理器构建脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`；`v0.1.0`）。 |
+| [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 小米 15S Pro 纯文本设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈（`v0.2.0`）。 |
 
 ---
 

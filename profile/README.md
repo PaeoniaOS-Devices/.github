@@ -42,14 +42,14 @@
 
 ## 3. Open-Source Silicon Companion Track (`XRING O1`)
 
-Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tooling, and pure-source DeviceTree repositories maintained by `@Hi-Jiajun` (initial `v0.1.0` releases) alongside the dual-organization tree:
+Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tooling (`v0.1.0` across K/U/F tracks), and pure-source DeviceTree (`v0.2.0`) repositories maintained by `@Hi-Jiajun` alongside the dual-organization tree:
 
 | Repository | License | Scope |
 | :--- | :--- | :--- |
-| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Independent Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates for `XRING O1`. |
-| [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` (`modem-gpl2/` isolated `GPL-2.0-only`) | OS-neutral userspace drivers (`open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2` daemons). |
-| [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | OS-neutral firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero proprietary blobs). |
-| [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` tools) | Pure-source Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
+| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Independent Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates for `XRING O1` (`v0.1.0`). |
+| [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` isolated `GPL-2.0-only`) | OS-neutral userspace drivers (`open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2` daemons; `v0.1.0`). |
+| [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | OS-neutral firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero proprietary blobs; `v0.1.0`). |
+| [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` tools) | Pure-source Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4 (`v0.2.0`). |
 
 ---
 
