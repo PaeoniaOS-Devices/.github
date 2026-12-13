@@ -19,4 +19,4 @@
 
 ## 3. 严禁跨仓复制契约
 
-设备分组织下的仓库**严禁拷贝** `UniOHOS/core`、`UniOHOS/recovery`、`UniOHOS/builder` 或 `UniOHOS/gki-sdk` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接协同引用。
+设备分组织下的仓库**严禁拷贝** `UniOHOS/core`、`UniOHOS/recovery`、`UniOHOS/builder`、`UniOHOS/gki-sdk` 或 `UniOHOS/uniodeck` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接协同引用。

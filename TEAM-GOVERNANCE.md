@@ -19,4 +19,4 @@
 
 ## 3. Zero-Duplication Contract
 
-Device repositories must **never** copy shared cross-silicon modules from `UniOHOS/core`, `UniOHOS/recovery`, `UniOHOS/builder`, or `UniOHOS/gki-sdk`. Reference them via version compatibility in `device.yaml` and repository documentation.
+Device repositories must **never** copy shared cross-silicon modules from `UniOHOS/core`, `UniOHOS/recovery`, `UniOHOS/builder`, `UniOHOS/gki-sdk`, or `UniOHOS/uniodeck`. Reference them via version compatibility in `device.yaml` and repository documentation.

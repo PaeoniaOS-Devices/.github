@@ -11,6 +11,7 @@
 - [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)）：贡献与 DCO 签名说明。
 - [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)）：社区行为准则摘要。
 - [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)）：安全漏洞反馈路径。
+- [`.github/FUNDING.yml`](.github/FUNDING.yml)：组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人赞助页](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（非组织公账）。
 - [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) 与 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)：`UniOHOS-Devices` 组织默认 Issue 与 PR 模板。
 
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
