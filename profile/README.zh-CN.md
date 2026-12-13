@@ -10,6 +10,13 @@
   <strong><a href="https://github.com/UniOHOS">UniOHOS</a> 专属芯片平台硬件适配与内核移植组织</strong>
 </p>
 
+<p align="center">
+  <a href="https://uniohos.github.io/docs/zh/devices/">支持设备文档站</a> |
+  <a href="https://uniohos.github.io/docs/zh/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) 专题</a> |
+  <a href="https://github.com/UniOHOS/devices">机型登记总库</a> |
+  <a href="https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
+</p>
+
 > **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -26,8 +33,10 @@
 
 | 芯片平台 | 用户态硬件适配仓（`Apache-2.0`） | 纯源码内核与设备树仓（`GPL-2.0-only`） | 适配中 / 已接入设备 |
 | :--- | :--- | :--- | :--- |
-| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)） |
+| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` Verified，[硬件驱动总表](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://uniohos.github.io/docs/zh/devices/xiaomi-dijun)） |
 | **海思麒麟 `Kirin 9000C`** | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | [`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1 初始建仓，[硬件状态表](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md)） |
+
+> **最新真机实测口径**：Xiaomi 15S Pro（`dijun`）Stage 3 硬件适配已通过 **Day-0 SELinux Enforcing=1 Verified** 实机验证（`neverallow == 0`），详见 [支持设备总览](https://uniohos.github.io/docs/zh/devices/) 与 [Xiaomi 15S Pro 机型专题](https://uniohos.github.io/docs/zh/devices/xiaomi-dijun)。
 
 ---
 
@@ -46,6 +55,6 @@
 
 ## 4. 规范与社区入口
 
-- [开源合规准则](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) | [设备移植指南与状态分级](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
+- [官方文档设备总览（`docs/zh/devices/`）](https://uniohos.github.io/docs/zh/devices/) | [开源合规准则](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) | [设备移植指南与状态分级](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
 - [芯片团队治理规范](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) | [机型总登记处（`UniOHOS/devices`）](https://github.com/UniOHOS/devices)
 - **社区渠道**：[GitHub Discussions](https://github.com/UniOHOS/.github/discussions) | QQ 群 `913205784` | [Telegram](https://t.me/UniOHOS) | [个人赞赏（`@Hi-Jiajun`）](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)

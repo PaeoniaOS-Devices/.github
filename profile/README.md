@@ -10,6 +10,13 @@
   <strong>Dedicated Silicon & Device Porting Organization for <a href="https://github.com/UniOHOS">UniOHOS</a></strong>
 </p>
 
+<p align="center">
+  <a href="https://uniohos.github.io/docs/devices/">Supported Devices Portal</a> |
+  <a href="https://uniohos.github.io/docs/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) Docs</a> |
+  <a href="https://github.com/UniOHOS/devices">Device Registry</a> |
+  <a href="https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
+</p>
+
 > **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
 ---
@@ -26,8 +33,10 @@
 
 | Silicon Family | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Devices |
 | :--- | :--- | :--- | :--- |
-| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` verified, [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)) |
+| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://uniohos.github.io/docs/devices/xiaomi-dijun)) |
 | **HiSilicon `Kirin 9000C`** | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | [`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1 bootstrap, [Hardware Matrix](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md)) |
+
+> **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://uniohos.github.io/docs/devices/) and [Xiaomi 15S Pro Guide](https://uniohos.github.io/docs/devices/xiaomi-dijun).
 
 ---
 
@@ -46,6 +55,6 @@ Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tool
 
 ## 4. Policies & Community
 
-- [Open-Source Compliance Policy](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
+- [Official Devices Portal (`docs/devices/`)](https://uniohos.github.io/docs/devices/) | [Open-Source Compliance Policy](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
 - [Team Onboarding & Governance](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`UniOHOS/devices`)](https://github.com/UniOHOS/devices)
 - **Community**: [GitHub Discussions](https://github.com/UniOHOS/.github/discussions) | QQ Group `913205784` | [Telegram](https://t.me/UniOHOS) | [Sponsorship (`@Hi-Jiajun`)](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md)
