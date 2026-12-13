@@ -12,6 +12,7 @@ Organization profile, silicon-team governance rules, community health files, and
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([Chinese](CODE_OF_CONDUCT.zh-CN.md)): Community conduct summary.
 - [`SECURITY.md`](SECURITY.md) ([Chinese](SECURITY.zh-CN.md)): Vulnerability reporting instructions.
 - [`.github/FUNDING.yml`](.github/FUNDING.yml): Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s personal sponsorship page](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md).
+- [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml): Default code owner review routing and weekly GitHub Actions dependency updates.
 - [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) & [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md): Default issue and PR templates across `UniOHOS-Devices`.
 
 - **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md).
