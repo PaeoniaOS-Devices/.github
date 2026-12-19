@@ -32,7 +32,7 @@
 
 ---
 
-## 3. Quick Start (30-Second Silicon Repo Onboarding)
+## 3. Quick Start (Silicon Repo Onboarding)
 
 ```yaml
 # Enable shared dual-org hygiene gate inside a new silicon repo .github/workflows/ci.yml
