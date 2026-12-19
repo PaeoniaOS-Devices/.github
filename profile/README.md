@@ -1,31 +1,31 @@
-**English** | [简体中文](https://github.com/UniOHOS-Devices/.github/blob/main/profile/README.zh-CN.md)
+**English** | [简体中文](https://github.com/PaeoniaOS-Devices/.github/blob/main/profile/README.zh-CN.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/logo.svg" width="72" height="72" alt="UniOHOS Emblem" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/logo.svg" width="72" height="72" alt="PaeoniaOS Emblem" />
 </p>
 
-<h1 align="center">UniOHOS-Devices</h1>
+<h1 align="center">PaeoniaOS-Devices</h1>
 
 <p align="center">
-  <strong>Dedicated Silicon & Device Porting Organization for <a href="https://github.com/UniOHOS">UniOHOS</a></strong>
+  <strong>Device BSPs and kernels for <a href="https://github.com/PaeoniaOS">PaeoniaOS</a></strong>
 </p>
 
 <p align="center">
-  <a href="https://uniohos.github.io/docs/devices/">Supported Devices Portal</a> |
-  <a href="https://uniohos.github.io/docs/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) Docs</a> |
-  <a href="https://github.com/UniOHOS/devices">Device Registry</a> |
-  <a href="https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
+  <a href="https://paeoniaos.github.io/docs/devices/">Supported Devices Portal</a> |
+  <a href="https://paeoniaos.github.io/docs/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) Docs</a> |
+  <a href="https://github.com/PaeoniaOS/devices">Device Registry</a> |
+  <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
 
-> **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
+> **Early Development & Compliance**: PaeoniaOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
 ---
 
-## 1. About `UniOHOS-Devices`
+## 1. About `PaeoniaOS-Devices`
 
-- **Separation from Core Platform**: Cross-silicon repositories ([`UniOHOS/core`](https://github.com/UniOHOS/core), [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery), [`UniOHOS/builder`](https://github.com/UniOHOS/builder), [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk), [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck), [`UniOHOS/devices`](https://github.com/UniOHOS/devices), [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin), [`UniOHOS/docs`](https://github.com/UniOHOS/docs)) live in [`UniOHOS`](https://github.com/UniOHOS); silicon- and device-specific adaptation repositories live here.
+- **Separation from Core Platform**: Cross-silicon repositories ([`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck), [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)) live in [`PaeoniaOS`](https://github.com/PaeoniaOS); silicon- and device-specific adaptation repositories live here.
 - **Per-Silicon Teams & License Domains**: Each silicon family receives paired repositories (`<vendor>-<soc>-bsp` under `Apache-2.0` and `<vendor>-<soc>-kernel` under `GPL-2.0-only`) with dedicated team permissions.
-- **Multi-Device Layout per SoC**: Sibling devices sharing one SoC share one `bsp` (isolating board deltas under `profiles/<vendor>/<codename>/`) and one `kernel` repository on `main`, without divergent per-device Git branches. Each device registers its manifest in [`UniOHOS/devices`](https://github.com/UniOHOS/devices); optional external maintainers may also use `<vendor>-<codename>-overlay` via `soc.device_overlay_repo`.
+- **Multi-Device Layout per SoC**: Sibling devices sharing one SoC share one `bsp` (isolating board deltas under `profiles/<vendor>/<codename>/`) and one `kernel` repository on `main`, without divergent per-device Git branches. Each device registers its manifest in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices); optional external maintainers may also use `<vendor>-<codename>-overlay` via `soc.device_overlay_repo`.
 
 ---
 
@@ -33,10 +33,10 @@
 
 | Silicon Family | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Devices |
 | :--- | :--- | :--- | :--- |
-| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://uniohos.github.io/docs/devices/xiaomi-dijun)) |
-| **HiSilicon `Kirin 9000C`** | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | [`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1 bootstrap, [Hardware Matrix](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md)) |
+| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://paeoniaos.github.io/docs/devices/xiaomi-dijun)) |
+| **HiSilicon `Kirin 9000C`** | [`hisilicon-kirin9000c-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp) | [`hisilicon-kirin9000c-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1 bootstrap, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md)) |
 
-> **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://uniohos.github.io/docs/devices/) and [Xiaomi 15S Pro Guide](https://uniohos.github.io/docs/devices/xiaomi-dijun).
+> **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://paeoniaos.github.io/docs/devices/) and [Xiaomi 15S Pro Guide](https://paeoniaos.github.io/docs/devices/xiaomi-dijun).
 
 ---
 
@@ -46,7 +46,7 @@ Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tool
 
 | Repository | License | Scope |
 | :--- | :--- | :--- |
-| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Independent Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates for `XRING O1` (`v0.1.0`). |
+| [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Independent Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` / `6.18.67-4k` LTS patches, sibling recovered modules, and KUnit / L1-L3 verification gates for `XRING O1` (`v0.1.0`). |
 | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` isolated `GPL-2.0-only`) | OS-neutral userspace drivers (`open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2` daemons; `v0.1.0`). |
 | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | OS-neutral firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero proprietary blobs; `v0.1.0`). |
 | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` tools) | Pure-source Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4 (`v0.2.0`). |
@@ -55,6 +55,6 @@ Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tool
 
 ## 4. Policies & Community
 
-- [Official Devices Portal (`docs/devices/`)](https://uniohos.github.io/docs/devices/) | [Open-Source Compliance Policy](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
-- [Team Onboarding & Governance](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`UniOHOS/devices`)](https://github.com/UniOHOS/devices)
-- **Community**: [GitHub Discussions](https://github.com/UniOHOS/.github/discussions) | QQ Group `913205784` | [Telegram](https://t.me/UniOHOS) | [Sponsorship (`@Hi-Jiajun`)](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md)
+- [Official Devices Portal (`docs/devices/`)](https://paeoniaos.github.io/docs/devices/) | [Open-Source Compliance Policy](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
+- [Team Onboarding & Governance](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`PaeoniaOS/devices`)](https://github.com/PaeoniaOS/devices)
+- **Community**: [GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ Group `913205784` | [Sponsorship (`@Hi-Jiajun`)](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md)
