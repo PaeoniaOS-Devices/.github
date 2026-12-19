@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: "New Device / Silicon Intake (申请接入新芯片或新机型)"
-    url: "https://github.com/UniOHOS/.github/issues/new?template=new_device_intake.yml"
-    about: "Propose a new SoC family or register a device in UniOHOS."
+    url: "https://github.com/PaeoniaOS/.github/issues/new?template=new_device_intake.yml"
+    about: "Propose a new SoC family or register a device in PaeoniaOS."
   - name: "Community Discussions (社区讨论与答疑)"
-    url: "https://github.com/UniOHOS/.github/discussions"
+    url: "https://github.com/PaeoniaOS/.github/discussions"
     about: "Ask porting questions and discuss architecture."
   - name: "Security & Private Reports (安全漏洞与私密反馈)"
-    url: "https://github.com/UniOHOS/.github/security/advisories/new"
+    url: "https://github.com/PaeoniaOS/.github/security/advisories/new"
     about: "Privately report security vulnerabilities or compliance notices."

@@ -1,6 +1,6 @@
 [English](TEAM-GOVERNANCE.md) | **简体中文**
 
-# UniOHOS-Devices 芯片移植团队治理规范
+# PaeoniaOS-Devices 芯片移植团队治理规范
 
 ## 1. 统一仓库命名规范
 
@@ -12,11 +12,11 @@
 
 ## 2. 新芯片团队入驻流程
 
-1. 在主组织 [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues) 提交 **New Device / Silicon Intake** Issue，附带 Stage 0 或 Stage 1 实测记录。
-2. 主组织维护者在 `UniOHOS-Devices` 下创建 `<厂商>-<芯片>-bsp` 与 `<厂商>-<芯片>-kernel`，并仅向专属团队 `@UniOHOS-Devices/team-<厂商>-<芯片>` 授予 `Maintain` 权限。
-3. 启用跨组织复用门禁 `UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 与 `main` 分支保护。
-4. 在主组织 [`UniOHOS/devices/devices/<厂商>/<代号>/`](https://github.com/UniOHOS/devices) 提交通过 Schema 校验的机型档案。
+1. 在主组织 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) 提交 **New Device / Silicon Intake** Issue，附带 Stage 0 或 Stage 1 实测记录。
+2. 主组织维护者在 `PaeoniaOS-Devices` 下创建 `<厂商>-<芯片>-bsp` 与 `<厂商>-<芯片>-kernel`，并仅向专属团队 `@PaeoniaOS-Devices/team-<厂商>-<芯片>` 授予 `Maintain` 权限。
+3. 启用跨组织复用门禁 `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 与 `main` 分支保护。
+4. 在主组织 [`PaeoniaOS/devices/devices/<厂商>/<代号>/`](https://github.com/PaeoniaOS/devices) 提交通过 Schema 校验的机型档案。
 
 ## 3. 严禁跨仓复制契约
 
-设备分组织下的仓库**严禁拷贝** `UniOHOS/core`、`UniOHOS/recovery`、`UniOHOS/builder`、`UniOHOS/gki-sdk` 或 `UniOHOS/uniodeck` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接协同引用。
+设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk` 或 `PaeoniaOS/uniodeck` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接协同引用。

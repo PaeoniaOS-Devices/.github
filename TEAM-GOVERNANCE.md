@@ -1,6 +1,6 @@
 **English** | [简体中文](TEAM-GOVERNANCE.zh-CN.md)
 
-# UniOHOS-Devices Silicon Team Governance
+# PaeoniaOS-Devices Silicon Team Governance
 
 ## 1. Repository Naming Standard
 
@@ -12,11 +12,11 @@
 
 ## 2. Onboarding a New Silicon Team
 
-1. Open a **New Device / Silicon Intake** issue in [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues) with Stage 0 or Stage 1 evidence.
-2. Core maintainers create `<vendor>-<soc>-bsp` and `<vendor>-<soc>-kernel` inside `UniOHOS-Devices` and grant `Maintain` access strictly to `@UniOHOS-Devices/team-<vendor>-<soc>`.
-3. Enable `UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` and `main` branch protection before accepting PRs.
-4. Register device manifests under [`UniOHOS/devices/devices/<vendor>/<codename>/`](https://github.com/UniOHOS/devices).
+1. Open a **New Device / Silicon Intake** issue in [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) with Stage 0 or Stage 1 evidence.
+2. Core maintainers create `<vendor>-<soc>-bsp` and `<vendor>-<soc>-kernel` inside `PaeoniaOS-Devices` and grant `Maintain` access strictly to `@PaeoniaOS-Devices/team-<vendor>-<soc>`.
+3. Enable `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` and `main` branch protection before accepting PRs.
+4. Register device manifests under [`PaeoniaOS/devices/devices/<vendor>/<codename>/`](https://github.com/PaeoniaOS/devices).
 
 ## 3. Zero-Duplication Contract
 
-Device repositories must **never** copy shared cross-silicon modules from `UniOHOS/core`, `UniOHOS/recovery`, `UniOHOS/builder`, `UniOHOS/gki-sdk`, or `UniOHOS/uniodeck`. Reference them via version compatibility in `device.yaml` and repository documentation.
+Device repositories must **never** copy shared cross-silicon modules from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, `PaeoniaOS/gki-sdk`, or `PaeoniaOS/uniodeck`. Reference them via version compatibility in `device.yaml` and repository documentation.
