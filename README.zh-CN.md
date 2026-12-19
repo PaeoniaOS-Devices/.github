@@ -2,9 +2,9 @@
 
 # PaeoniaOS-Devices/.github
 
-[![CI 状态](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS-Devices/.github?include_prereleases&label=Release)](https://github.com/PaeoniaOS-Devices/.github/releases) [![开源许可证: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/zh/devices/)
+[![CI 状态](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS-Devices/.github?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS-Devices/.github/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/devices/)
 
-> **官方文档专题**：[支持设备与芯片移植总览 — PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/devices/)  
+> **官方文档专题**：[支持设备与芯片移植总览：PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/devices/)  
 > **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -32,7 +32,7 @@
 
 ---
 
-## 3. 快速接入（30 秒新芯片仓配置与 DCO 签名）
+## 3. 快速接入（新芯片仓配置与 DCO 签名）
 
 ```yaml
 # 在新芯片仓库的 .github/workflows/ci.yml 中引用跨组织门禁：
@@ -48,7 +48,7 @@ git commit -s -m "feat(bsp): add board profile"
 
 ---
 
-## 4. 上下游协同与生态入口
+## 4. 相关仓库
 
 - **官方设备文档**：[支持设备总览](https://paeoniaos.github.io/docs/zh/devices/) 与 [Xiaomi 15S Pro（`dijun`）专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)
 - **双组织治理与设备索引**：[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
