@@ -7,7 +7,7 @@
 <h1 align="center">PaeoniaOS-Devices</h1>
 
 <p align="center">
-  <strong>Device BSPs and kernels for <a href="https://github.com/PaeoniaOS">PaeoniaOS</a></strong>
+  <strong>Device BSPs and kernels for HarmonyOS &amp; OpenHarmony porting (<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>, not a standalone OS)</strong>
 </p>
 
 <p align="center">
@@ -17,13 +17,13 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
 
-> **Early Development & Compliance**: PaeoniaOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
+> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
 ## 1. About `PaeoniaOS-Devices`
 
-- **Separation from Core Platform**: Cross-silicon repositories ([`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck), [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)) live in [`PaeoniaOS`](https://github.com/PaeoniaOS); silicon- and device-specific adaptation repositories live here.
+- **Separation from Porting Core & Tooling**: Cross-silicon repositories ([`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck), [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)) live in [`PaeoniaOS`](https://github.com/PaeoniaOS); silicon- and device-specific adaptation repositories live here.
 - **Per-Silicon Teams & License Domains**: Each silicon family receives paired repositories (`<vendor>-<soc>-bsp` under `Apache-2.0` and `<vendor>-<soc>-kernel` under `GPL-2.0-only`) with dedicated team permissions.
 - **Multi-Device Layout per SoC**: Sibling devices sharing one SoC share one `bsp` (isolating board deltas under `profiles/<vendor>/<codename>/`) and one `kernel` repository on `main`, without divergent per-device Git branches. Each device registers its manifest in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices); optional external maintainers may also use `<vendor>-<codename>-overlay` via `soc.device_overlay_repo`.
 
