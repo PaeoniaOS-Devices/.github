@@ -18,7 +18,7 @@
 | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | 贡献与 DCO 签名说明。 |
 | [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)） | 社区行为准则摘要。 |
 | [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)） | 安全漏洞反馈路径。 |
-| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人赞助页](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（非组织公账）。 |
+| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人主页 README 赞赏折叠栏](https://github.com/Hi-Jiajun/Hi-Jiajun)（非组织公账）。 |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) 与 [`.github/dependabot.yml`](.github/dependabot.yml) | 默认代码审阅责任人与 GitHub Actions 每周依赖自动更新配置。 |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) 与 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | `PaeoniaOS-Devices` 组织默认 Issue 与 PR 模板。 |
 | [`.github/workflows/hygiene-selfcheck.yml`](.github/workflows/hygiene-selfcheck.yml)、[`pr-assistant.yml`](.github/workflows/pr-assistant.yml) 与 [`stale.yml`](.github/workflows/stale.yml) | 零二进制门禁自检、零检出 PR 协助工作流与 60 天陈旧生命周期触发器。 |

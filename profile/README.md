@@ -57,4 +57,4 @@ Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tool
 
 - [Official Devices Portal (`docs/devices/`)](https://paeoniaos.github.io/docs/devices/) | [Open-Source Compliance Policy](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
 - [Team Onboarding & Governance](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`PaeoniaOS/devices`)](https://github.com/PaeoniaOS/devices)
-- **Community**: [GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ Group `913205784` | [Sponsorship (`@Hi-Jiajun`)](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md)
+- **Community**: [GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ Group `913205784` | [Sponsorship (`@Hi-Jiajun`, README dropdown)](https://github.com/Hi-Jiajun/Hi-Jiajun)

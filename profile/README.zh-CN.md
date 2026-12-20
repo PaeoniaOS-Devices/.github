@@ -57,4 +57,4 @@
 
 - [官方文档设备总览（`docs/zh/devices/`）](https://paeoniaos.github.io/docs/zh/devices/) | [开源合规准则](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) | [设备移植指南与状态分级](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
 - [芯片团队治理规范](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) | [机型总登记处（`PaeoniaOS/devices`）](https://github.com/PaeoniaOS/devices)
-- **社区渠道**：[GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ 群 `913205784` | [个人赞赏（`@Hi-Jiajun`）](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)
+- **社区渠道**：[GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ 群 `913205784` | [个人赞赏（`@Hi-Jiajun`，见主页 README 折叠栏）](https://github.com/Hi-Jiajun/Hi-Jiajun)
