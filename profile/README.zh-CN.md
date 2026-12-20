@@ -7,7 +7,7 @@
 <h1 align="center">PaeoniaOS-Devices 设备与芯片移植分组织</h1>
 
 <p align="center">
-  <strong><a href="https://github.com/PaeoniaOS">PaeoniaOS</a> 设备硬件适配与内核仓库组织</strong>
+  <strong>面向非原生硬件 HarmonyOS 与 OpenHarmony 移植的设备硬件适配与内核仓库组织（<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>，非独立操作系统）</strong>
 </p>
 
 <p align="center">
@@ -17,13 +17,13 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
 </p>
 
-> **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **项目定位与合规说明**：PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
 ## 1. `PaeoniaOS-Devices` 定位
 
-- **核心平台与设备适配分离**：跨芯片核心、恢复、测试台与插件仓（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型的硬件适配及内核仓集中托管于本组织。
+- **核心适配工具链与设备仓分离**：跨芯片核心、恢复、测试台与插件仓（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型的硬件适配及内核仓集中托管于本组织。
 - **芯片团队独立授权与协议隔离**：每个芯片族对应成对仓库（`<厂商>-<芯片>-bsp` 采用 `Apache-2.0`，`<厂商>-<芯片>-kernel` 采用 `GPL-2.0-only`），并绑定专属维护团队权限。
 - **同芯片多机型组织方式**：同款芯片的多台设备在单一 `main` 分支共享 1 份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与 1 份 `kernel` 仓库，避免切分分叉分支；各设备在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 登记独立机型档案，外部独立维护者也可通过 `<厂商>-<代号>-overlay` 覆盖仓协作。
 
