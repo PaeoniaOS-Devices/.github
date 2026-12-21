@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://paeoniaos.github.io/docs/zh/devices/">支持设备文档站</a> |
-  <a href="https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun">Xiaomi 15S Pro（dijun）专题</a> |
+  <a href="https://paeoniaos.com/zh/devices/">支持设备文档站</a> |
+  <a href="https://paeoniaos.com/zh/devices/xiaomi-dijun">Xiaomi 15S Pro（dijun）专题</a> |
   <a href="https://github.com/PaeoniaOS/devices">机型登记总库</a> |
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
 </p>
@@ -33,10 +33,10 @@
 
 | 芯片平台 | 用户态硬件适配仓（`Apache-2.0`） | 纯源码内核与设备树仓（`GPL-2.0-only`） | 适配中 / 已接入设备 |
 | :--- | :--- | :--- | :--- |
-| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)） |
+| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)） |
 | **海思麒麟 `Kirin 9000C`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1 初始建仓，[硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md)） |
 
-> **最新真机实测口径**：Xiaomi 15S Pro（`dijun`）Stage 3 硬件适配已通过 **Day-0 `SELinux Enforcing=1`** 实机验证（`neverallow == 0`），详见 [支持设备总览](https://paeoniaos.github.io/docs/zh/devices/) 与 [Xiaomi 15S Pro 机型专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)。
+> **最新真机实测口径**：Xiaomi 15S Pro（`dijun`）Stage 3 硬件适配已通过 **Day-0 `SELinux Enforcing=1`** 实机验证（`neverallow == 0`），详见 [支持设备总览](https://paeoniaos.com/zh/devices/) 与 [Xiaomi 15S Pro 机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)。
 
 ---
 
@@ -55,6 +55,6 @@
 
 ## 4. 规范与社区入口
 
-- [官方文档设备总览（`docs/zh/devices/`）](https://paeoniaos.github.io/docs/zh/devices/) | [开源合规准则](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) | [设备移植指南与状态分级](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
+- [官方文档设备总览（`docs/zh/devices/`）](https://paeoniaos.com/zh/devices/) | [开源合规准则](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) | [设备移植指南与状态分级](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
 - [芯片团队治理规范](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) | [机型总登记处（`PaeoniaOS/devices`）](https://github.com/PaeoniaOS/devices)
 - **社区渠道**：[GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ 群 `913205784` | [个人赞赏（`@Hi-Jiajun`，见主页 README 折叠栏）](https://github.com/Hi-Jiajun/Hi-Jiajun)

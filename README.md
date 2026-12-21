@@ -2,9 +2,9 @@
 
 # PaeoniaOS-Devices/.github
 
-[![CI](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS-Devices/.github?include_prereleases&label=Release)](https://github.com/PaeoniaOS-Devices/.github/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/devices/)
+[![CI](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS-Devices/.github?include_prereleases&label=Release)](https://github.com/PaeoniaOS-Devices/.github/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.com/devices/)
 
-> **Official Documentation**: [Supported Devices & Silicon Porting Portal — PaeoniaOS Docs](https://paeoniaos.github.io/docs/devices/)  
+> **Official Documentation**: [Supported Devices & Silicon Porting Portal — PaeoniaOS Docs](https://paeoniaos.com/devices/)  
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
@@ -50,7 +50,7 @@ git commit -s -m "feat(bsp): add board profile"
 
 ## 4. Upstream & Downstream Ecosystem
 
-- **Official Devices Docs**: [Supported Devices Portal](https://paeoniaos.github.io/docs/devices/) and [Xiaomi 15S Pro (`dijun`)](https://paeoniaos.github.io/docs/devices/xiaomi-dijun)
+- **Official Devices Docs**: [Supported Devices Portal](https://paeoniaos.com/devices/) and [Xiaomi 15S Pro (`dijun`)](https://paeoniaos.com/devices/xiaomi-dijun)
 - **Dual-Org Governance & Registry**: [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) and [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
 - **Active XRING O1 Repositories**: [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) and [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)
 

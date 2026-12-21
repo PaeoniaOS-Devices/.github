@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://paeoniaos.github.io/docs/devices/">Supported Devices Portal</a> |
-  <a href="https://paeoniaos.github.io/docs/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) Docs</a> |
+  <a href="https://paeoniaos.com/devices/">Supported Devices Portal</a> |
+  <a href="https://paeoniaos.com/devices/xiaomi-dijun">Xiaomi 15S Pro (dijun) Docs</a> |
   <a href="https://github.com/PaeoniaOS/devices">Device Registry</a> |
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
@@ -33,10 +33,10 @@
 
 | Silicon Family | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Devices |
 | :--- | :--- | :--- | :--- |
-| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://paeoniaos.github.io/docs/devices/xiaomi-dijun)) |
+| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://paeoniaos.com/devices/xiaomi-dijun)) |
 | **HiSilicon `Kirin 9000C`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1 bootstrap, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md)) |
 
-> **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://paeoniaos.github.io/docs/devices/) and [Xiaomi 15S Pro Guide](https://paeoniaos.github.io/docs/devices/xiaomi-dijun).
+> **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://paeoniaos.com/devices/) and [Xiaomi 15S Pro Guide](https://paeoniaos.com/devices/xiaomi-dijun).
 
 ---
 
@@ -55,6 +55,6 @@ Independent, zero-OEM-binary open-source kernel, userspace driver, firmware tool
 
 ## 4. Policies & Community
 
-- [Official Devices Portal (`docs/devices/`)](https://paeoniaos.github.io/docs/devices/) | [Open-Source Compliance Policy](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
+- [Official Devices Portal (`docs/devices/`)](https://paeoniaos.com/devices/) | [Open-Source Compliance Policy](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
 - [Team Onboarding & Governance](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`PaeoniaOS/devices`)](https://github.com/PaeoniaOS/devices)
 - **Community**: [GitHub Discussions](https://github.com/PaeoniaOS/.github/discussions) | QQ Group `913205784` | [Sponsorship (`@Hi-Jiajun`, README dropdown)](https://github.com/Hi-Jiajun/Hi-Jiajun)
