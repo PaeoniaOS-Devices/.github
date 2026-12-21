@@ -7,7 +7,7 @@
 <h1 align="center">PaeoniaOS-Devices</h1>
 
 <p align="center">
-  <strong>Device BSPs and kernels for HarmonyOS &amp; OpenHarmony porting (<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>, not a standalone OS)</strong>
+  <strong>Bringing HarmonyOS to more devices — device BSPs and kernels for HarmonyOS &amp; OpenHarmony porting (<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>, not a standalone OS)</strong>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
 
-> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
