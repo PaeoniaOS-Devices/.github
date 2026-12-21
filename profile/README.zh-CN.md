@@ -7,7 +7,7 @@
 <h1 align="center">PaeoniaOS-Devices 设备与芯片移植分组织</h1>
 
 <p align="center">
-  <strong>面向非原生硬件 HarmonyOS 与 OpenHarmony 移植的设备硬件适配与内核仓库组织（<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>，非独立操作系统）</strong>
+  <strong>把鸿蒙带到更多设备：面向 HarmonyOS 与 OpenHarmony 移植的设备硬件适配与内核仓库组织（<a href="https://github.com/PaeoniaOS">PaeoniaOS</a>，非独立操作系统）</strong>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
 </p>
 
-> **项目定位与合规说明**：PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
