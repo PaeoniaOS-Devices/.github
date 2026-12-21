@@ -19,4 +19,4 @@
 
 ## 3. Zero-Duplication Contract
 
-Device repositories must **never** copy shared cross-silicon modules from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, `PaeoniaOS/gki-sdk`, or `PaeoniaOS/uniodeck`. Reference them via version compatibility in `device.yaml` and repository documentation.
+Device repositories must **never** copy shared cross-silicon modules from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, or `PaeoniaOS/gki-sdk`. Reference them via version compatibility in `device.yaml` and repository documentation.

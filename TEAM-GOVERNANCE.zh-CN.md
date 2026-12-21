@@ -19,4 +19,4 @@
 
 ## 3. 严禁跨仓复制契约
 
-设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk` 或 `PaeoniaOS/uniodeck` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接引用。
+设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder` 或 `PaeoniaOS/gki-sdk` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接引用。

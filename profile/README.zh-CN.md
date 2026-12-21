@@ -23,7 +23,7 @@
 
 ## 1. `PaeoniaOS-Devices` 定位
 
-- **核心适配工具链与设备仓分离**：跨芯片核心、恢复、测试台与插件仓（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型的硬件适配及内核仓集中托管于本组织。
+- **核心适配工具链与设备仓分离**：跨芯片核心、恢复与插件仓（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型的硬件适配及内核仓集中托管于本组织。
 - **芯片团队独立授权与协议隔离**：每个芯片族对应成对仓库（`<厂商>-<芯片>-bsp` 采用 `Apache-2.0`，`<厂商>-<芯片>-kernel` 采用 `GPL-2.0-only`），并绑定专属维护团队权限。
 - **同芯片多机型组织方式**：同款芯片的多台设备在单一 `main` 分支共享 1 份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与 1 份 `kernel` 仓库，避免切分分叉分支；各设备在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 登记独立机型档案，外部独立维护者也可通过 `<厂商>-<代号>-overlay` 覆盖仓协作。
 
