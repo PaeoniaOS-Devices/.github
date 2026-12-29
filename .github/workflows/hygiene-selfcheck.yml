@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate (visibility fuse, zero-blob, secret scan, canonical doc URLs, and Markdown table balance) from PaeoniaOS/.github@main.
+# CI Scope — Does NOT verify: GitHub team ACLs, private *-overlay/*-firmware repository contents, or any BSP/kernel compilation.
 name: PaeoniaOS-Devices Organization Hygiene Gate
 
 on:

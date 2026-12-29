@@ -40,7 +40,7 @@ PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiL
 
 ## 3. 全员私仓透明互读与分权写权限
 
-- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部 47 座活跃私有仓库（47/47）**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
+- **组织内全员只读透明互看（`PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部 47 座活跃私有仓库（47/47）**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
 - **写权限严格按芯片团队隔离**：`maintain` 写权限仅授予对应芯片专属团队（`@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>`）与组织 Owner（`@Hi-Jiajun`、`@ljlVink`）；跨代共享仓 `<厂商>-common` 向该厂商全部参与芯片团队联合授 `maintain`。
 - **单人精准 `CODEOWNERS` 审阅路由（防全员邮件轰炸红线）**：`PaeoniaOS-Devices` 全组织所有仓库的 `.github/CODEOWNERS` 统一采用**单人精准归属**策略（严禁写入 `@PaeoniaOS-Devices/team-*` 团队自动群发）。单机型 `*-overlay`/`*-firmware` 仓与单机主独占芯片 `*-bsp`/`*-kernel` 仓归口唯一主责人（`* @<Owner>`）；多机型共享芯片 `*-bsp`/`*-kernel` 仓默认 `* @Hi-Jiajun`，并按机型子目录（`/profiles/<品牌>/<代号>/`、`/dts/<品牌>/<代号>/`、`/overlays/<代号>*`）精准归属各自机主；跨代共享仓 `<厂商>-common` 默认 `* @Hi-Jiajun`。各芯片团队完整保留 `maintain` 写权限，需要协同审阅时按需手动 `@` 请审，杜绝全员自动邮件轰炸。
 - **永久私有后缀红线**：所有 `*-firmware`、`*-dev` 与 `*-private` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`（CI 保险丝自动硬拦截）。
@@ -66,5 +66,5 @@ PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiL
 ## 7. 新芯片团队与新机型入驻流程
 
 1. 在主组织 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) 提交 **New Device / Silicon Intake** Issue，附带 Stage 0 或 Stage 1 实测记录。
-2. 组织 Owner 按 2+2 规范补齐对应芯片双仓与机型 `{overlay,firmware}` 仓库，向 `@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>` 授予 `maintain`，为全部私仓绑定 `@PaeoniaOS-Devices/team-all-porters`（`triage`），并按单人精准归属规范配置 `.github/CODEOWNERS`（单机或独芯仓归口唯一主责人，多机共享芯片仓默认 `* @Hi-Jiajun` 加机型子目录归属，严禁写入 `@PaeoniaOS-Devices/team-*`）。
+2. 组织 Owner 按 2+2 规范补齐对应芯片双仓与机型 `{overlay,firmware}` 仓库，向 `PaeoniaOS-Devices/team-<芯片厂商>-<芯片>` 授予 `maintain`，为全部私仓绑定 `PaeoniaOS-Devices/team-all-porters`（`triage`），并按单人精准归属规范配置 `.github/CODEOWNERS`（单机或独芯仓归口唯一主责人，多机共享芯片仓默认 `* @Hi-Jiajun` 加机型子目录归属，严禁写入组织团队 `PaeoniaOS-Devices/team-*`）。
 3. 在 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md) 登记在研花名册，并在就绪后提交 `devices/<厂商>/<代号>/` 机型档案。

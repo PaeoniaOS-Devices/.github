@@ -41,7 +41,7 @@
 
 - **与主组织核心层分离**：跨芯片运行时、图形恢复环境、构建工具与公共驱动池统一位于 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型仓库集中托管于本组织，严禁跨仓复制通用代码。
 - **`2+2` 仓库分层**：每个芯片平台对应 `<厂商>-<芯片>-bsp`（`Apache-2.0`）与 `<厂商>-<芯片>-kernel`（`GPL-2.0-only`）；每台具体机型配套 `<品牌>-<代号>-overlay`（`Apache-2.0`）与永久私有的 `<品牌>-<代号>-firmware` 固件隔离仓；跨代共享用户态模块放在 `<厂商>-common`（如 `qualcomm-common`）。
-- **透明互看与精准审阅**：`@PaeoniaOS-Devices/team-all-porters` 对组织内全部 **47/47 座活跃私仓**开放 `triage` 只读互看，写权限（`maintain`）按芯片平台归属各 `team-<厂商>-<芯片>` 团队；全组织 `.github/CODEOWNERS` 统一单人精准归属，需协同审阅时按需手动 `@`，避免团队邮件打扰。
+- **透明互看与精准审阅**：`PaeoniaOS-Devices/team-all-porters` 对组织内全部 **47/47 座活跃私仓**开放 `triage` 只读互看，写权限（`maintain`）按芯片平台归属各 `team-<厂商>-<芯片>` 团队；全组织 `.github/CODEOWNERS` 统一单人精准归属，需协同审阅时按需手动邀请，避免团队邮件打扰。
 - **双流派与孵化期门禁**：并列支持原生 OHOS `BUILD.gn` 软链与 **路线 B（本地 BYOF）** 覆层构建；私有孵化仓启用 `reusable-hygiene-gate.yml@main`（`incubation_mode: true`），毕业转公前须经零二进制干净历史导出。
 - **尊重原作者自治**：组织仅初始化干净合规空骨架，各维护者按自身节奏迁入代码并完整保留原始署名。
 
