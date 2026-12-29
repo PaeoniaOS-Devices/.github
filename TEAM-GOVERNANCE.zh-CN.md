@@ -16,30 +16,40 @@
 
 跨多家芯片厂商复用的公共模块归口主组织共享池：[`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)（`GPL-2.0-only`）、[`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)（`MIT`）、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`）与 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）。开发跨芯片公共模块前，建议先提交极简 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml) 避免撞车。
 
-## 2. 全员私仓透明互读与分权写权限
+## 2. 四类仓库命名与零束缚私仓开发规范
 
-- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部私有仓库**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
+PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiLiminal-Lab`），不另扩第 4 组织；公私边界由仓库后缀定性，并由 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/blob/main/.github/workflows/reusable-hygiene-gate.yml) 通用 CI 防误公开保险丝自动硬锁校验：
+
+1. **`<品牌>-<代号>-firmware`（永久私有闭源固件隔离仓）**：永久保持 `Private`，用于存放闭源提取固件与暂存清单，无开源 `LICENSE`，由 CI 防误公开保险丝硬锁严禁公开。如需公开纯开源零二进制的固件解析或校验工具链，统一命名 `*-fw-tools`，严禁占用 `-firmware` 后缀。
+2. **`<厂商>-<芯片>-{bsp,kernel}`、`<品牌>-<代号>-overlay` 与 `<厂商>-common`（孵化期标准名私仓）**：开发孵化期一律保持 `Private` + `incubation_mode: true`，享受零 `Public` 约束：直接在该私仓内使用 Git 分支与本地 `git worktree` 并行开发，不重复建立 `-dev` 仓；成熟达 Stage 3 后，仅将洗净的零历史包袱快照导出至 `Public` 并关闭 `incubation_mode`。
+3. **`*-dev` 与 `*-private` 后缀（按需开启的永久私有调试仓）**：永久保持 `Private`，同样由 CI 防误公开保险丝硬锁禁公开。`*-dev` 仅在某标准名仓库已对外 `Public`、而团队确需多人远程协同推送不可公开的未脱敏或逆向调试代码时按需开启（因 GitHub 同一 `Public` 仓内的所有分支均全网可见）。
+4. **`*-fw-tools`（纯开源零二进制固件工具链公仓）**：专用于对外公开纯开源、零闭源二进制的固件解析、校验与 BYOF 辅助脚本（`Apache-2.0` 或 `MIT`），与永久私有的 `*-firmware` 隔离仓彻底分轨。
+
+## 3. 全员私仓透明互读与分权写权限
+
+- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部私有仓库**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
 - **写权限严格按芯片团队隔离**：`maintain` 写权限仅授予对应芯片专属团队（`@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>`）与组织 Owner（`@Hi-Jiajun`、`@ljlVink`）；跨代共享仓 `<厂商>-common` 向该厂商全部参与芯片团队联合授 `maintain`。
-- **固件仓永久私有红线**：所有 `*-firmware` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`。
+- **永久私有后缀红线**：所有 `*-firmware`、`*-dev` 与 `*-private` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`（CI 保险丝自动硬拦截）。
 
-## 3. 并列支持两类开发集成流派
+## 4. 并列支持两类开发集成流派
 
 `PaeoniaOS-Devices` 并列兼容以下两种工程流派，不强制统一成单一目录习惯：
 
 1. **原生 OHOS `BUILD.gn` 软链流派**：通过装配脚本将 `<芯片厂商>-<芯片>-bsp` 与 `<品牌>-<代号>-overlay` 直接软链映射到 OpenHarmony 源码树中，无需改动上游 `BUILD.gn` 与 `bundle.json`。
 2. **方式 B `BYOF` 覆层流派**：以纯文本板级覆层配置和声明式清单驱动本地自有原厂固件提取与合成（GitHub 远端闭源二进制恒为 `0` 字节）。
 
-## 4. 孵化期轻量 CI 与毕业干净无二进制历史导出
+## 5. 孵化期轻量 CI、防误公开保险丝与毕业干净导出
 
-1. **私有孵化轻量模式（`incubation_mode: true`）**：私有源码孵化仓（`*-bsp`、`*-kernel`、`*-overlay`、`<厂商>-common`）在调用 `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 时显式传入 `with: { incubation_mode: true }`。该模式继续硬拦截明文私钥、私域敏感词、断链软链与非 UTF-8 文件，同时将宿主机路径、缺失 DCO、图片位置与草稿期非私钥二进制文件降级为 `::warning::` 非阻断提醒，降低早期调试摩擦。
-2. **毕业公开标准流程**：严禁对包含过闭源二进制提交历史的私有仓直接点击 `Make Public`。所有仓库毕业转公开前，必须走**零二进制干净历史脱敏导出**，切换并通过严格公仓模式（`incubation_mode: false`），开启 `main` 分支保护，并在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 提交校验通过的机型档案。
+1. **CI 防误公开保险丝（硬锁）**：`PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 首个步骤自动校验仓库可见性，一旦任意 `Public` 仓库匹配永久私有后缀（`-firmware`、`-dev`、`-private`，大小写不敏感）或仍开启 `incubation_mode: true`，立即报错并 `exit 1` 阻断。
+2. **私有孵化轻量模式（`incubation_mode: true`）**：私有源码孵化仓（`*-bsp`、`*-kernel`、`*-overlay`、`<厂商>-common`）在调用 `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 时显式传入 `with: { incubation_mode: true }`。该模式继续硬拦截明文私钥、私域敏感词、断链软链与非 UTF-8 文件，同时将宿主机路径、缺失 DCO、图片位置与草稿期非私钥二进制文件降级为 `::warning::` 非阻断提醒，降低早期调试摩擦。
+3. **毕业公开标准流程**：严禁对包含过闭源二进制提交历史的私有仓直接点击 `Make Public`。所有仓库毕业转公开前，必须走**零二进制干净历史脱敏导出**，切换并通过严格公仓模式（`incubation_mode: false`），开启 `main` 分支保护，并在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 提交校验通过的机型档案。
 
-## 5. 尊重原作者自治与原始署名
+## 6. 尊重原作者自治与原始署名
 
 - **绝不越俎代庖搬运外部代码**：组织管理员仅初始化干净合规的空骨架仓库；是否以及何时从个人仓库或外部社区仓库（如 `Qcom-OpenHarmony`）迁入业务代码，完全由各维护者自主决定并自主提交，完整保留原作者 Git 署名与提交历史。
 - **严禁跨仓复制契约**：设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`、`PaeoniaOS/ohos-kernel-drivers` 或 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块，统一通过 `device.yaml` 版本声明与文档链接引用。
 
-## 6. 新芯片团队与新机型入驻流程
+## 7. 新芯片团队与新机型入驻流程
 
 1. 在主组织 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) 提交 **New Device / Silicon Intake** Issue，附带 Stage 0 或 Stage 1 实测记录。
 2. 组织 Owner 按 2+2 规范补齐对应芯片双仓与机型 `{overlay,firmware}` 仓库，向 `@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>` 授予 `maintain`，并为全部私仓绑定 `@PaeoniaOS-Devices/team-all-porters`（`triage`）。
