@@ -60,6 +60,8 @@ jobs:
 git commit -s -m "feat(bsp): add board profile"
 ```
 
+> **CI Scope**: Public CI runs the shared `reusable-hygiene-gate.yml` (visibility fuse, zero-blob, secret/URL hygiene, DCO 1.1). It does **not** verify GitHub team ACLs, private incubation repos, or BSP/kernel builds.
+
 > [!TIP]
 > Device repositories never duplicate shared code from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, `PaeoniaOS/gki-sdk`, or the RFC shared-pool scaffolds `PaeoniaOS/ohos-kernel-drivers` and `PaeoniaOS/mesa-ohos`.
 

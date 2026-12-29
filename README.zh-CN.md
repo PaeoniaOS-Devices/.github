@@ -60,6 +60,8 @@ jobs:
 git commit -s -m "feat(bsp): add board profile"
 ```
 
+> **CI 校验边界**：公开 CI 运行共享 `reusable-hygiene-gate.yml`（可见性保险丝、零二进制、脱敏与规范链接、DCO 1.1）；**不**校验 GitHub 团队 ACL、私有孵化仓内容或 BSP/内核编译。
+
 > [!TIP]
 > 芯片与机型仓库严禁复制 `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`，或 RFC 共享池骨架仓 `PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块。
 
