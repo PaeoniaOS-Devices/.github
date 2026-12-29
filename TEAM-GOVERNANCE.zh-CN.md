@@ -12,7 +12,20 @@
 | `<芯片厂商>-<芯片>-kernel` | 公开或私有孵化（`GPL-2.0-only`） | 纯源码 Linux 内核补丁栈（`patches/`）、设备树或 ACPI 源码（`dts/` 或 `overlays/`）以及树外内核模块 C 源码（`modules/`）。 |
 | `<品牌>-<代号>-overlay` | 公开或私有孵化（`Apache-2.0`） | 每台具体机型标配的独立板级覆盖仓（启动与挂载覆写、板级脚本、产品配置与 `HARDWARE*.md`）。 |
 | `<品牌>-<代号>-firmware` | **永久私有（`Private`）**（无开源许可） | 每台具体机型标配的闭源厂商固件隔离仓（`SHA256SUMS`、提取清单、BYOF 暂存）。**永久保持私有，严禁翻公。** |
-| `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sm8250`/`sm8550`/`sm8850`）共同 `maintain`。 |
+| `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8850`）共同 `maintain`。 |
+
+### 现役芯片团队与在研规模（9 大芯片组 / 12 台确认在研设备）
+
+`PaeoniaOS-Devices` 当前统筹 **8 个芯片维护团队**，覆盖 **9 大芯片组、12 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
+
+- `team-xiaomi-xring-o1`：小米玄戒 `XRING O1`（`dijun`、`jinghu`）
+- `team-hisilicon-charlotte`：海思麒麟 `Kirin 9000C` / `Kirin T90`（`qingyun-l420x`、`bky-w20n`）
+- `team-qualcomm-sm8850`：高通骁龙 `SM8850`（`opd2513`、`aap-an00`，联合维护 `qualcomm-common`）
+- `team-qualcomm-sm8550`：高通骁龙 `SM8550`（`sheng`，联合维护 `qualcomm-common`）
+- `team-qualcomm-sm8250`：高通骁龙 `SM8250` / `SM8250-AC`（`dby-w09`、`elish`，联合维护 `qualcomm-common`）
+- `team-qualcomm-sdm660`：高通骁龙 `SDM660`（`r11s`，联合维护 `qualcomm-common`）
+- `team-mediatek-mt6855`：联发科天玑 `MT6855`（`cancunf`）
+- `team-apple-a9`：Apple `A9`（`S8000` / `S8003`，统一 `snowcastle` 覆盖 iPhone 6s / 6s Plus）
 
 跨多家芯片厂商复用的公共模块归口主组织共享池：[`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)（`GPL-2.0-only`）、[`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)（`MIT`）、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`）与 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）。开发跨芯片公共模块前，建议先提交极简 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml) 避免撞车。
 

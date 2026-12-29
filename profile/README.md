@@ -33,14 +33,15 @@
 
 ## 2. Active Silicon Families
 
-See the full 7-chipset, 10-device porting roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md) (including private-incubation Qualcomm `SM8250`/`SM8550`/`SM8850` + `qualcomm-common` and MediaTek `MT6855` tracks).
+See the full 9-chipset, 12-device porting roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md) (including private-incubation Qualcomm `SDM660`/`SM8250`/`SM8550`/`SM8850` + `qualcomm-common`, MediaTek `MT6855`, and Apple `A9` tracks).
 
 | Silicon Family | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Public & Incubating Devices |
 | :--- | :--- | :--- | :--- |
 | **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, Day-0 `SELinux Enforcing=1` Verified, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md), [Device Docs](https://paeoniaos.com/devices/xiaomi-dijun)); Xiaomi Pad 7 Ultra (`jinghu`, private incubation) |
 | **HiSilicon `Charlotte` (`Kirin 9000S / 9000C / T90`)** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1: stock UOS `5.10.97-arm64-desktop-full` unmodified + empty patch series + optional `ion_compat.c`, CPU/DRM live frames, SSH/SCP primary, `/dev/sdd7` data; native OHOS desktop blocked at `SA10`, `GPU/HVGR: Not started`, GPL-3.0 HDI VDI excluded, [Hardware Matrix](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md), [Device Docs](https://paeoniaos.com/devices/huawei-qingyun-l420x)); Huawei MatePad Air 2024 (Soft Light Edition) (`bky-w20n`, private incubation) |
-| **Qualcomm `SM8850` / `SM8550` / `SM8250`** | `qualcomm-sm{8850,8550,8250}-bsp` + `qualcomm-common` *(private incubation)* | `qualcomm-sm{8850,8550,8250}-kernel` *(private incubation)* | OnePlus Pad 3 Pro (`opd2513`), Honor WIN (`aap-an00`), Xiaomi Pad 6S Pro 12.4 (`sheng`), Huawei MatePad 11 (`dby-w09`), Xiaomi Pad 5 Pro (`elish`) |
-| **MediaTek `MT6855`** | `mediatek-mt6855-bsp` *(private incubation)* | `mediatek-mt6855-kernel` *(private incubation)* | Motorola Moto G54 5G (`cancunf`) |
+| **Qualcomm `SM8850` / `SM8550` / `SM8250` / `SDM660`** | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` *(private incubation)* | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-kernel` *(private incubation)* | OnePlus Pad 3 Pro (`opd2513`), Honor WIN (`aap-an00`), Xiaomi Pad 6S Pro 12.4 (`sheng`), Huawei MatePad 11 (`dby-w09`), Xiaomi Pad 5 Pro (`elish`), OPPO R11s (`r11s`, `team-qualcomm-sdm660`) |
+| **MediaTek `MT6855`** | `mediatek-mt6855-bsp` *(private incubation)* | `mediatek-mt6855-kernel` *(private incubation)* | Motorola Moto G54 5G (`cancunf`, `team-mediatek-mt6855`) |
+| **Apple `A9` (`S8000 / S8003`)** | `apple-a9-bsp` *(private incubation)* | `apple-a9-kernel` *(private incubation)* | Apple iPhone 6s / 6s Plus (`snowcastle`, `team-apple-a9`, boots OHOS 7.0 desktop & experimental PowerVR acceleration) |
 
 > **Hardware Verification Baseline**: Xiaomi 15S Pro (`dijun`) Stage 3 adaptation is **Day-0 SELinux Enforcing=1 Verified** (`neverallow == 0`). See [Supported Devices Docs](https://paeoniaos.com/devices/) and [Xiaomi 15S Pro Guide](https://paeoniaos.com/devices/xiaomi-dijun).
 

@@ -33,14 +33,15 @@
 
 ## 2. 活跃芯片族
 
-完整 7 大芯片组、10 台在研机型花名册见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)（包含私有孵化中的高通 `SM8250`/`SM8550`/`SM8850`、`qualcomm-common` 与联发科 `MT6855`）。
+完整 9 大芯片组、12 台在研机型花名册见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)（包含私有孵化中的高通 `SDM660`/`SM8250`/`SM8550`/`SM8850`、`qualcomm-common`、联发科 `MT6855` 与 Apple `A9`）。
 
 | 芯片平台 | 用户态硬件适配仓（`Apache-2.0`） | 纯源码内核与设备树仓（`GPL-2.0-only`） | 公开与私有孵化中的设备 |
 | :--- | :--- | :--- | :--- |
 | **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)）；Xiaomi Pad 7 Ultra（`jinghu`，私有孵化） |
 | **海思麒麟 `Charlotte`（`Kirin 9000S / 9000C / T90`）** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1：原厂 UOS `5.10.97-arm64-desktop-full` 未改内核 + 空补丁序列 + 可选 `ion_compat.c`，CPU/DRM 已出实时帧、网口 SSH/SCP 为主、`/dev/sdd7` 数据盘；原生 OpenHarmony 桌面受阻于 `SA10`，`GPU/HVGR` 未开始，已按许可排除 GPL-3.0 衍生 HDI VDI，[硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)）；华为 MatePad Air 2024 柔光版（`bky-w20n`，私有孵化） |
-| **高通骁龙 `SM8850` / `SM8550` / `SM8250`** | `qualcomm-sm{8850,8550,8250}-bsp` + `qualcomm-common`（私有孵化） | `qualcomm-sm{8850,8550,8250}-kernel`（私有孵化） | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`） |
-| **联发科天玑 `MT6855`** | `mediatek-mt6855-bsp`（私有孵化） | `mediatek-mt6855-kernel`（私有孵化） | 摩托罗拉 Moto G54 5G（`cancunf`） |
+| **高通骁龙 `SM8850` / `SM8550` / `SM8250` / `SDM660`** | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common`（私有孵化） | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-kernel`（私有孵化） | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`）、OPPO R11s（`r11s`，`team-qualcomm-sdm660`） |
+| **联发科天玑 `MT6855`** | `mediatek-mt6855-bsp`（私有孵化） | `mediatek-mt6855-kernel`（私有孵化） | 摩托罗拉 Moto G54 5G（`cancunf`，`team-mediatek-mt6855`） |
+| **Apple `A9`（`S8000 / S8003`）** | `apple-a9-bsp`（私有孵化） | `apple-a9-kernel`（私有孵化） | Apple iPhone 6s / 6s Plus（`snowcastle`，`team-apple-a9`，已实机进入 OHOS 7.0 桌面与实验性 PowerVR 硬件加速） |
 
 > **最新真机实测口径**：Xiaomi 15S Pro（`dijun`）Stage 3 硬件适配已通过 **Day-0 `SELinux Enforcing=1`** 实机验证（`neverallow == 0`），详见 [支持设备总览](https://paeoniaos.com/zh/devices/) 与 [Xiaomi 15S Pro 机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)。
 
