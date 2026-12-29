@@ -45,14 +45,14 @@
 - **双流派与孵化期门禁**：并列支持原生 OHOS `BUILD.gn` 软链与 **路线 B（本地 BYOF）** 覆层构建；私有孵化仓启用 `reusable-hygiene-gate.yml@main`（`incubation_mode: true`），毕业转公前须经零二进制干净历史导出。
 - **尊重原作者自治**：组织仅初始化干净合规空骨架，各维护者按自身节奏迁入代码并完整保留原始署名。
 
-## 活跃芯片平台（9 芯片平台 / 13 机型）
+## 活跃芯片平台（8 芯片平台 / 12 机型）
 
 完整在研花名册见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)。
 
 | 芯片平台（SoC） | 用户态 BSP（`Apache-2.0`） | 纯源码内核与设备树（`GPL-2.0-only`） | 在研机型 |
 | :--- | :--- | :--- | :--- |
 | **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | 小米 15S Pro（`dijun`，Stage 3）、小米平板 7 Ultra（`jinghu`）、小米平板 7S Pro 12.5（`violin`） |
-| **海思麒麟 `Charlotte`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1）、华为 MatePad Air 2024 柔光版（`bky-w20n`，Stage 3） |
+| **海思麒麟 `Charlotte`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1） |
 | **高通骁龙平台** | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-kernel` | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`）、OPPO R11s（`r11s`） |
 | **联发科天玑 `MT6855`** | `mediatek-mt6855-bsp` | `mediatek-mt6855-kernel` | 摩托罗拉 Moto G54 5G（`cancunf`） |
 | **Apple `A9`** | `apple-a9-bsp` | `apple-a9-kernel` | Apple iPhone 6s / 6s Plus（`snowcastle`，Stage 1-2） |
@@ -62,7 +62,6 @@
 
 - **小米 15S Pro（`dijun`）**：Stage 3 硬件适配已在 Linux `6.18` LTS 基线实机验证 Day-0 `SELinux Enforcing=1`（`neverallow == 0`），详见 [机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun) 与 [硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)。
 - **华为擎云 L420x（`qingyun-l420x`）**：基于未改原厂 UOS `5.10.97` 内核与可选 `ion_compat.c` 实现 Stage 1 CPU/DRM 实时帧，网口 SSH/SCP 为主、`/dev/sdd7` 存数据；原生桌面受阻于 `SA10`，GPU/HVGR 未启动，GPL-3.0 HDI VDI 已排除（[机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)）。
-- **华为 MatePad Air 2024 柔光版（`bky-w20n`）**：Stage 3 双轨 `Kirin T90`（`hisilicon,charlotte`）适配：`Linux 6.18.67-lts` Fix 4-P2（144Hz/HVGR/触控主动笔/Wi-Fi BT/Audio DSP；`sdd87` fail-closed `NO-GO` 默认 `tmpfs`）、`Linux 5.10.43 #20`（H1-B2 TEEOS / `49fbc428` 桥接；相机阶段 2 `0x1005 bit 17` 待收口）与原生 HarmonyOS 7.0 `SLG .130` V2.5（`SELinux Enforcing=1`、人脸解锁、`OmniSU`；7 条 `ThermalHdi` `getattr` AVC 待补）（[机型专题](https://paeoniaos.com/zh/devices/huawei-bky-w20n) | [机型清单](https://github.com/PaeoniaOS/devices/tree/main/devices/huawei/bky-w20n) | [硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/bky-w20n/HARDWARE.zh-CN.md) | [内核仓](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)）。
 - **私有孵化平台**：高通（`SM8850`/`SM8550`/`SM8250`/`SDM660` 及 `qualcomm-common`）、联发科 `MT6855` 与 Apple `A9`（`S8000`/`S8003`，16 KiB 页主线内核已点亮 OHOS 桌面与实验性 PowerVR Vulkan）均处于私有孵化阶段。
 - **玄戒 `XRING O1` 开源伴生仓（`Hi-Jiajun`）**：
   - [`xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)（`GPL-2.0-only`，K 轨内核模块）
