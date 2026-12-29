@@ -23,18 +23,24 @@
 
 ## 1. `PaeoniaOS-Devices` 定位
 
-- **核心适配工具链与设备仓分离**：跨芯片核心、恢复与插件仓（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型的硬件适配及内核仓集中托管于本组织。
-- **芯片团队独立授权与协议隔离**：每个芯片族对应成对仓库（`<厂商>-<芯片>-bsp` 采用 `Apache-2.0`，`<厂商>-<芯片>-kernel` 采用 `GPL-2.0-only`），并绑定专属维护团队权限。
-- **同芯片多机型组织方式**：同款芯片的多台设备在单一 `main` 分支共享 1 份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与 1 份 `kernel` 仓库，避免切分分叉分支；各设备在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 登记独立机型档案，外部独立维护者也可通过 `<厂商>-<代号>-overlay` 覆盖仓协作。
+- **核心工具链与跨芯片公共池分离**：跨芯片通用仓库（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)、[`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型仓集中托管于本组织。
+- **2+2 标准仓库体系与 `<厂商>-common`**：每个芯片族对应成对仓库（`<芯片厂商>-<芯片>-bsp` 采用 `Apache-2.0`，`<芯片厂商>-<芯片>-kernel` 采用 `GPL-2.0-only`），每台具体机型标配 `<品牌>-<代号>-overlay`（`Apache-2.0`）与永久私有 `<品牌>-<代号>-firmware`（严禁翻公）；跨代同厂共享模块归口 `<厂商>-common`（如 `qualcomm-common`）。
+- **全员私仓透明互读与分权治理**：`@PaeoniaOS-Devices/team-all-porters` 对组织内全部私仓（含 `overlay` 与 `firmware`）开放 `triage` 只读互看，写权限（`maintain`）按芯片归属各 `team-<芯片厂商>-<芯片>` 团队。
+- **双流派并行与孵化期轻量 CI**：并列支持「原生 OHOS `BUILD.gn` 软链流派」与「方式 B `BYOF` 覆层流派」；私有孵化仓启用 `reusable-hygiene-gate.yml@main`（`incubation_mode: true`），毕业转公前须走零二进制干净历史脱敏导出。
+- **尊重原作者自治**：本组织仅预置干净合规骨架，外部维护者按自身节奏自主迁移业务代码并完整保留原始署名。
 
 ---
 
 ## 2. 活跃芯片族
 
-| 芯片平台 | 用户态硬件适配仓（`Apache-2.0`） | 纯源码内核与设备树仓（`GPL-2.0-only`） | 适配中 / 已接入设备 |
+完整 7 大芯片组、10 台在研机型花名册见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)（包含私有孵化中的高通 `SM8250`/`SM8550`/`SM8850`、`qualcomm-common` 与联发科 `MT6855`）。
+
+| 芯片平台 | 用户态硬件适配仓（`Apache-2.0`） | 纯源码内核与设备树仓（`GPL-2.0-only`） | 公开与私有孵化中的设备 |
 | :--- | :--- | :--- | :--- |
-| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)） |
-| **海思麒麟 `Kirin 9000C`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1：原厂 UOS `5.10.97-arm64-desktop-full` 未改内核 + 空补丁序列 + 可选 `ion_compat.c`，CPU/DRM 已出实时帧、网口 SSH/SCP 为主、`/dev/sdd7` 数据盘；原生 OpenHarmony 桌面受阻于 `SA10`，`GPU/HVGR` 未开始，已按许可排除 GPL-3.0 衍生 HDI VDI，[硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)） |
+| **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro（`dijun`，Stage 3，已验证 Day-0 `SELinux Enforcing=1`，[硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)）；Xiaomi Pad 7 Ultra（`jinghu`，私有孵化） |
+| **海思麒麟 `Charlotte`（`Kirin 9000S / 9000C / T90`）** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1：原厂 UOS `5.10.97-arm64-desktop-full` 未改内核 + 空补丁序列 + 可选 `ion_compat.c`，CPU/DRM 已出实时帧、网口 SSH/SCP 为主、`/dev/sdd7` 数据盘；原生 OpenHarmony 桌面受阻于 `SA10`，`GPU/HVGR` 未开始，已按许可排除 GPL-3.0 衍生 HDI VDI，[硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md)、[官网机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)）；华为 MatePad Air 2024 柔光版（`bky-w20n`，私有孵化） |
+| **高通骁龙 `SM8850` / `SM8550` / `SM8250`** | `qualcomm-sm{8850,8550,8250}-bsp` + `qualcomm-common`（私有孵化） | `qualcomm-sm{8850,8550,8250}-kernel`（私有孵化） | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`） |
+| **联发科天玑 `MT6855`** | `mediatek-mt6855-bsp`（私有孵化） | `mediatek-mt6855-kernel`（私有孵化） | 摩托罗拉 Moto G54 5G（`cancunf`） |
 
 > **最新真机实测口径**：Xiaomi 15S Pro（`dijun`）Stage 3 硬件适配已通过 **Day-0 `SELinux Enforcing=1`** 实机验证（`neverallow == 0`），详见 [支持设备总览](https://paeoniaos.com/zh/devices/) 与 [Xiaomi 15S Pro 机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)。
 

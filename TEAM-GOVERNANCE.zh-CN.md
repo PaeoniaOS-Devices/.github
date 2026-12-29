@@ -2,21 +2,45 @@
 
 # PaeoniaOS-Devices 芯片移植团队治理规范
 
-## 1. 统一仓库命名规范
+## 1. 2+2 标准仓库体系与跨代共享仓
 
-| 命名规则 | 许可证 | 职责范围 |
+`PaeoniaOS-Devices` 下的每个芯片平台与具体在研机型统一采用全小写 `kebab-case` 的 **2+2 标准仓库体系**：
+
+| 层级与命名规则 | 可见性与许可证 | 职责范围 |
 | :--- | :--- | :--- |
-| `<厂商>-<芯片>-bsp` | `Apache-2.0` | 同芯片共享用户态硬件适配（`common/`）与同芯多机型板级配置（`profiles/<厂商>/<代号>/`）。 |
-| `<厂商>-<芯片>-kernel` | `GPL-2.0-only` | Linux 内核补丁栈（`patches/`）、纯文本设备树或 ACPI 覆盖层（`dts/` 或 `overlays/`）以及树外内核模块 C 源码（`modules/` 或 `kmod/`）。 |
-| `<厂商>-<代号>-overlay`（可选） | `Apache-2.0` | 仅当独立外部开发者单独维护某台同芯片兄弟机型时创建，存放轻量板级覆盖配置。 |
+| `<芯片厂商>-<芯片>-bsp` | 公开或私有孵化（`Apache-2.0`） | 同芯片共享用户态硬件适配（`common/`）与同芯通用板级档案（`profiles/<品牌>/<代号>/`）。 |
+| `<芯片厂商>-<芯片>-kernel` | 公开或私有孵化（`GPL-2.0-only`） | 纯源码 Linux 内核补丁栈（`patches/`）、设备树或 ACPI 源码（`dts/` 或 `overlays/`）以及树外内核模块 C 源码（`modules/`）。 |
+| `<品牌>-<代号>-overlay` | 公开或私有孵化（`Apache-2.0`） | 每台具体机型标配的独立板级覆盖仓（启动与挂载覆写、板级脚本、产品配置与 `HARDWARE*.md`）。 |
+| `<品牌>-<代号>-firmware` | **永久私有（`Private`）**（无开源许可） | 每台具体机型标配的闭源厂商固件隔离仓（`SHA256SUMS`、提取清单、BYOF 暂存）。**永久保持私有，严禁翻公。** |
+| `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sm8250`/`sm8550`/`sm8850`）共同 `maintain`。 |
 
-## 2. 新芯片团队入驻流程
+跨多家芯片厂商复用的公共模块归口主组织共享池：[`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)（`GPL-2.0-only`）、[`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)（`MIT`）、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`）与 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）。开发跨芯片公共模块前，建议先提交极简 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml) 避免撞车。
+
+## 2. 全员私仓透明互读与分权写权限
+
+- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部私有仓库**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
+- **写权限严格按芯片团队隔离**：`maintain` 写权限仅授予对应芯片专属团队（`@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>`）与组织 Owner（`@Hi-Jiajun`、`@ljlVink`）；跨代共享仓 `<厂商>-common` 向该厂商全部参与芯片团队联合授 `maintain`。
+- **固件仓永久私有红线**：所有 `*-firmware` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`。
+
+## 3. 并列支持两类开发集成流派
+
+`PaeoniaOS-Devices` 并列兼容以下两种工程流派，不强制统一成单一目录习惯：
+
+1. **原生 OHOS `BUILD.gn` 软链流派**：通过装配脚本将 `<芯片厂商>-<芯片>-bsp` 与 `<品牌>-<代号>-overlay` 直接软链映射到 OpenHarmony 源码树中，无需改动上游 `BUILD.gn` 与 `bundle.json`。
+2. **方式 B `BYOF` 覆层流派**：以纯文本板级覆层配置和声明式清单驱动本地自有原厂固件提取与合成（GitHub 远端闭源二进制恒为 `0` 字节）。
+
+## 4. 孵化期轻量 CI 与毕业干净无二进制历史导出
+
+1. **私有孵化轻量模式（`incubation_mode: true`）**：私有源码孵化仓（`*-bsp`、`*-kernel`、`*-overlay`、`<厂商>-common`）在调用 `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 时显式传入 `with: { incubation_mode: true }`。该模式继续硬拦截明文私钥、私域敏感词、断链软链与非 UTF-8 文件，同时将宿主机路径、缺失 DCO、图片位置与草稿期非私钥二进制文件降级为 `::warning::` 非阻断提醒，降低早期调试摩擦。
+2. **毕业公开标准流程**：严禁对包含过闭源二进制提交历史的私有仓直接点击 `Make Public`。所有仓库毕业转公开前，必须走**零二进制干净历史脱敏导出**，切换并通过严格公仓模式（`incubation_mode: false`），开启 `main` 分支保护，并在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 提交校验通过的机型档案。
+
+## 5. 尊重原作者自治与原始署名
+
+- **绝不越俎代庖搬运外部代码**：组织管理员仅初始化干净合规的空骨架仓库；是否以及何时从个人仓库或外部社区仓库（如 `Qcom-OpenHarmony`）迁入业务代码，完全由各维护者自主决定并自主提交，完整保留原作者 Git 署名与提交历史。
+- **严禁跨仓复制契约**：设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`、`PaeoniaOS/ohos-kernel-drivers` 或 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块，统一通过 `device.yaml` 版本声明与文档链接引用。
+
+## 6. 新芯片团队与新机型入驻流程
 
 1. 在主组织 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) 提交 **New Device / Silicon Intake** Issue，附带 Stage 0 或 Stage 1 实测记录。
-2. 主组织维护者在 `PaeoniaOS-Devices` 下创建 `<厂商>-<芯片>-bsp` 与 `<厂商>-<芯片>-kernel`，并仅向专属团队 `@PaeoniaOS-Devices/team-<厂商>-<芯片>` 授予 `Maintain` 权限。
-3. 启用跨组织复用门禁 `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 与 `main` 分支保护。
-4. 在主组织 [`PaeoniaOS/devices/devices/<厂商>/<代号>/`](https://github.com/PaeoniaOS/devices) 提交通过 Schema 校验的机型档案。
-
-## 3. 严禁跨仓复制契约
-
-设备分组织下的仓库**严禁拷贝** `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder` 或 `PaeoniaOS/gki-sdk` 中的跨芯片通用模块；统一通过 `device.yaml` 的 `compatibility` 版本声明与文档链接引用。
+2. 组织 Owner 按 2+2 规范补齐对应芯片双仓与机型 `{overlay,firmware}` 仓库，向 `@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>` 授予 `maintain`，并为全部私仓绑定 `@PaeoniaOS-Devices/team-all-porters`（`triage`）。
+3. 在 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md) 登记在研花名册，并在就绪后提交 `devices/<厂商>/<代号>/` 机型档案。
