@@ -24,7 +24,7 @@
 </p>
 
 > [!NOTE]
-> **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system** or distribution. All public repositories host source code and documentation only (zero proprietary firmware or commercial images). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system** or distribution. All public repositories host source code and documentation only (zero proprietary firmware or commercial images). See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ## `2+2` Porting Layout
 
@@ -61,7 +61,12 @@ git commit -s -m "feat(bsp): add board profile"
 ```
 
 > [!TIP]
-> Device repositories never duplicate shared code from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, `PaeoniaOS/gki-sdk`, `PaeoniaOS/ohos-kernel-drivers`, or `PaeoniaOS/mesa-ohos`.
+> Device repositories never duplicate shared code from `PaeoniaOS/core`, `PaeoniaOS/recovery`, `PaeoniaOS/builder`, `PaeoniaOS/gki-sdk`, or the RFC shared-pool scaffolds `PaeoniaOS/ohos-kernel-drivers` and `PaeoniaOS/mesa-ohos`.
+
+## References & Credits
+
+- Upstream standards & platforms: [OpenHarmony](https://www.openharmony.cn/), [Linux Kernel](https://www.kernel.org/), [SPDX License List](https://spdx.org/licenses/), and [DCO 1.1](https://developercertificate.org/)
+- Complete 52-link upstream catalog: [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## Links & License
 

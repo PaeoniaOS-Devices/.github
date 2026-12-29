@@ -24,7 +24,7 @@
 </p>
 
 > [!NOTE]
-> **把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本组织公开仓库仅收录源码与文档，不含闭源固件或商业镜像，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本组织公开仓库仅收录源码与文档，不含闭源固件或商业镜像，详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ## `2+2` 芯片与机型分层架构
 
@@ -61,7 +61,12 @@ git commit -s -m "feat(bsp): add board profile"
 ```
 
 > [!TIP]
-> 芯片与机型仓库严禁复制 `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`、`PaeoniaOS/ohos-kernel-drivers` 或 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块。
+> 芯片与机型仓库严禁复制 `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`，或 RFC 共享池骨架仓 `PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块。
+
+## 参考资料与致谢
+
+- 上游标准与平台：[OpenHarmony 官网](https://www.openharmony.cn/)、[Linux 内核](https://www.kernel.org/)、[SPDX 协议清单](https://spdx.org/licenses/) 与 [DCO 1.1](https://developercertificate.org/)
+- 完整 52 条上游参考资料目录：[paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
 ## 相关链接与协议
 
