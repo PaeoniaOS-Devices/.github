@@ -12,7 +12,20 @@ Every active silicon family and concrete device follows the **2+2 standard layou
 | `<chip-vendor>-<soc>-kernel` | Public or private incubation (`GPL-2.0-only`) | Pure-source Linux kernel patch stack (`patches/`), DeviceTree/ACPI sources (`dts/` or `overlays/`), and out-of-tree kernel module C sources (`modules/`). |
 | `<brand>-<codename>-overlay` | Public or private incubation (`Apache-2.0`) | Standard per-device board overlay repository (init/fstab overlays, board scripts, product configs, and `HARDWARE*.md`) paired with every concrete device. |
 | `<brand>-<codename>-firmware` | **Permanently `Private`** (no OSS license) | Standard per-device proprietary vendor firmware quarantine repository (`SHA256SUMS`, extraction metadata, BYOF staging). **Never flip to Public.** |
-| `<vendor>-common` (e.g., `qualcomm-common`) | Private incubation (`Apache-2.0`) | Cross-generation silicon vendor shared userspace modules (`qrtr-glink`, `audio-spf`, `fastrpc`, `wcn-connectivity`) shared by multiple SoC teams (`team-qualcomm-sm8250`/`sm8550`/`sm8850`). |
+| `<vendor>-common` (e.g., `qualcomm-common`) | Private incubation (`Apache-2.0`) | Cross-generation silicon vendor shared userspace modules (`qrtr-glink`, `audio-spf`, `fastrpc`, `wcn-connectivity`) shared by multiple SoC teams (`team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8850`). |
+
+### Active Silicon Teams & Current Roster (9 Chipsets / 12 Confirmed Devices)
+
+`PaeoniaOS-Devices` currently coordinates **8 silicon maintainer teams** covering **9 chipsets and 12 confirmed active devices** (full links and per-device stages live in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md)):
+
+- `team-xiaomi-xring-o1`: Xiaomi `XRING O1` (`dijun`, `jinghu`)
+- `team-hisilicon-charlotte`: HiSilicon `Kirin 9000C` / `Kirin T90` (`qingyun-l420x`, `bky-w20n`)
+- `team-qualcomm-sm8850`: Qualcomm `SM8850` (`opd2513`, `aap-an00`, plus `qualcomm-common`)
+- `team-qualcomm-sm8550`: Qualcomm `SM8550` (`sheng`, plus `qualcomm-common`)
+- `team-qualcomm-sm8250`: Qualcomm `SM8250` / `SM8250-AC` (`dby-w09`, `elish`, plus `qualcomm-common`)
+- `team-qualcomm-sdm660`: Qualcomm `SDM660` (`r11s`, plus `qualcomm-common`)
+- `team-mediatek-mt6855`: MediaTek `MT6855` (`cancunf`)
+- `team-apple-a9`: Apple `A9` (`S8000` / `S8003`, unified `snowcastle` for iPhone 6s / 6s Plus)
 
 Cross-silicon modules shared across multiple chip vendors belong in main-org pools: [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) (`GPL-2.0-only`), [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) (`MIT`), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`), and [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`). File a quick [Shared Module Claim / RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml) before writing cross-silicon modules.
 
