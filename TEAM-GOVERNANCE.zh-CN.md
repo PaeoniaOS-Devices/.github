@@ -50,7 +50,7 @@ PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiL
 `PaeoniaOS-Devices` 并列兼容以下两种工程流派，不强制统一成单一目录习惯：
 
 1. **原生 OHOS `BUILD.gn` 软链流派**：通过装配脚本将 `<芯片厂商>-<芯片>-bsp` 与 `<品牌>-<代号>-overlay` 直接软链映射到 OpenHarmony 源码树中，无需改动上游 `BUILD.gn` 与 `bundle.json`。
-2. **方式 B `BYOF` 覆层流派**：以纯文本板级覆层配置和声明式清单驱动本地自有原厂固件提取与合成（GitHub 远端闭源二进制恒为 `0` 字节）。
+2. **路线 B（本地 BYOF）覆层流派**：以纯文本板级覆层配置和声明式清单驱动本地自有原厂固件提取与合成（GitHub 远端闭源二进制恒为 `0` 字节）。
 
 ## 5. 孵化期轻量 CI、防误公开保险丝与毕业干净导出
 
