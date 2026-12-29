@@ -19,7 +19,7 @@
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([Chinese](CODE_OF_CONDUCT.zh-CN.md)) | Community conduct summary. |
 | [`SECURITY.md`](SECURITY.md) ([Chinese](SECURITY.zh-CN.md)) | Vulnerability reporting instructions. |
 | [`.github/FUNDING.yml`](.github/FUNDING.yml) | Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s profile README sponsorship section](https://github.com/Hi-Jiajun/Hi-Jiajun). |
-| [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml) | Default code owner review routing and weekly GitHub Actions dependency updates. |
+| [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml) | Single-maintainer default code owner review routing (`* @Hi-Jiajun`, zero team-wide email spam; see [`TEAM-GOVERNANCE.md`](TEAM-GOVERNANCE.md)) and weekly GitHub Actions dependency updates. |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) & [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Default issue and PR templates across `PaeoniaOS-Devices`. |
 | [`.github/workflows/hygiene-selfcheck.yml`](.github/workflows/hygiene-selfcheck.yml), [`pr-assistant.yml`](.github/workflows/pr-assistant.yml) & [`stale.yml`](.github/workflows/stale.yml) | Automated zero-blob hygiene gate, zero-checkout PR triage assistant, and 60-day stale lifecycle caller. |
 
