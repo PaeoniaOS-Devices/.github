@@ -25,7 +25,7 @@
 
 - **核心工具链与跨芯片公共池分离**：跨芯片通用仓库（[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)、[`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)、[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)）位于主组织 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型仓集中托管于本组织。
 - **2+2 标准仓库体系与 `<厂商>-common`**：每个芯片族对应成对仓库（`<芯片厂商>-<芯片>-bsp` 采用 `Apache-2.0`，`<芯片厂商>-<芯片>-kernel` 采用 `GPL-2.0-only`），每台具体机型标配 `<品牌>-<代号>-overlay`（`Apache-2.0`）与永久私有 `<品牌>-<代号>-firmware`（严禁翻公）；跨代同厂共享模块归口 `<厂商>-common`（如 `qualcomm-common`）。
-- **全员私仓透明互读与分权治理**：`@PaeoniaOS-Devices/team-all-porters` 对组织内全部 **47/47 座活跃私仓**（含 `overlay` 与 `firmware`）开放 `triage` 只读互看，写权限（`maintain`）按芯片归属各 `team-<芯片厂商>-<芯片>` 团队。
+- **全员私仓透明互读、分权写权限与单人精准 `CODEOWNERS`**：`@PaeoniaOS-Devices/team-all-porters` 对组织内全部 **47/47 座活跃私仓**（含 `overlay` 与 `firmware`）开放 `triage` 只读互看，写权限（`maintain`）按芯片归属各 `team-<芯片厂商>-<芯片>` 团队；`.github/CODEOWNERS` 全组织统一采用单人精准归属（默认单人 + 多机共享芯片按机型子目录归属，严禁写入 `@PaeoniaOS-Devices/team-*`），芯片团队保留 `maintain` 权限按需手动 `@` 请审，杜绝全员自动邮件轰炸。
 - **双流派并行与孵化期轻量 CI**：并列支持「原生 OHOS `BUILD.gn` 软链流派」与「方式 B `BYOF` 覆层流派」；私有孵化仓启用 `reusable-hygiene-gate.yml@main`（`incubation_mode: true`），毕业转公前须走零二进制干净历史脱敏导出。
 - **尊重原作者自治**：本组织仅预置干净合规骨架，外部维护者按自身节奏自主迁移业务代码并完整保留原始署名。
 
