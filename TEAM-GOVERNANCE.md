@@ -50,7 +50,7 @@ PaeoniaOS keeps the three-organization structure (`PaeoniaOS`, `PaeoniaOS-Device
 `PaeoniaOS-Devices` supports two first-class device integration workflows without forcing a single build layout:
 
 1. **Native OHOS `BUILD.gn` Symlink Workflow**: Map `<chip-vendor>-<soc>-bsp` and `<brand>-<codename>-overlay` directly into the OpenHarmony source tree via assembly symlinks while keeping upstream `BUILD.gn` and `bundle.json` intact.
-2. **Track B `BYOF` Overlay Workflow**: Pair pure-text board overlays and declarative manifests with locally extracted stock vendor partitions (`byof_inputs`, zero remote proprietary blobs hosted on GitHub).
+2. **Route B (Local BYOF) Overlay Workflow**: Pair pure-text board overlays and declarative manifests with locally extracted stock vendor partitions (`byof_inputs`, zero remote proprietary blobs hosted on GitHub).
 
 ## 5. Incubation Lightweight CI, Visibility Fuse & Clean Graduation
 

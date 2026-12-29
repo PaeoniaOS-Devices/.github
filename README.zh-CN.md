@@ -1,63 +1,69 @@
 [English](README.md) | **简体中文**
 
-# PaeoniaOS-Devices/.github
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/paeonia-icon.svg" width="68" height="68" alt="PaeoniaOS 标志" />
+</p>
 
-[![CI 状态](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS-Devices/.github?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS-Devices/.github/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.com/zh/devices/)
+<h1 align="center">PaeoniaOS-Devices/.github</h1>
 
-> **官方文档专题**：[支持设备与芯片移植总览：PaeoniaOS 文档站](https://paeoniaos.com/zh/devices/)  
-> **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+<p align="center">
+  PaeoniaOS-Devices 芯片移植分组织的公开主页、2+2 团队治理规范与默认模板仓库
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml"><img alt="CI 状态" src="https://github.com/PaeoniaOS-Devices/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="许可证：MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C" /></a>
+  <a href="https://paeoniaos.com/zh/devices/"><img alt="文档站" src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-paeoniaos.com-D62846" /></a>
+</p>
 
-## 1. 治理文档与默认模板索引
+<p align="center">
+  <a href="profile/README.zh-CN.md">组织主页</a> |
+  <a href="TEAM-GOVERNANCE.zh-CN.md">团队治理</a> |
+  <a href="https://paeoniaos.com/zh/devices/">设备总览</a> |
+  <a href="https://github.com/PaeoniaOS/.github">PaeoniaOS/.github</a>
+</p>
 
-| 文件 / 路径 | 核心职责 |
+> [!NOTE]
+> **把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本组织公开仓库仅收录源码与文档，不含闭源固件或商业镜像，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+
+## `2+2` 芯片与机型分层架构
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-light.svg" />
+    <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" width="100%" />
+  </picture>
+</p>
+
+## 仓库内容
+
+| 路径 | 职责 |
 | :--- | :--- |
-| [`profile/README.zh-CN.md`](profile/README.zh-CN.md)（[English](profile/README.md)） | `PaeoniaOS-Devices` 组织主页与活跃芯片族索引。 |
-| [`TEAM-GOVERNANCE.zh-CN.md`](TEAM-GOVERNANCE.zh-CN.md)（[English](TEAM-GOVERNANCE.md)） | 仓库命名、芯片团队入驻与零重复契约。 |
-| [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | 贡献与 DCO 签名说明。 |
-| [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)） | 社区行为准则摘要。 |
-| [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)） | 安全漏洞反馈路径。 |
-| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人主页 README 赞赏折叠栏](https://github.com/Hi-Jiajun/Hi-Jiajun)（非组织公账）。 |
-| [`.github/CODEOWNERS`](.github/CODEOWNERS) 与 [`.github/dependabot.yml`](.github/dependabot.yml) | 单人精准代码审阅路由默认配置（`* @Hi-Jiajun`，杜绝全员团队自动邮件轰炸，详见 [`TEAM-GOVERNANCE.zh-CN.md`](TEAM-GOVERNANCE.zh-CN.md)）与 GitHub Actions 每周依赖自动更新配置。 |
-| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) 与 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | `PaeoniaOS-Devices` 组织默认 Issue 与 PR 模板。 |
-| [`.github/workflows/hygiene-selfcheck.yml`](.github/workflows/hygiene-selfcheck.yml)、[`pr-assistant.yml`](.github/workflows/pr-assistant.yml) 与 [`stale.yml`](.github/workflows/stale.yml) | 零二进制门禁自检、零检出 PR 协助工作流与 60 天陈旧生命周期触发器。 |
+| [`profile/README.zh-CN.md`](profile/README.zh-CN.md)（[English](profile/README.md)） | `PaeoniaOS-Devices` 组织公开主页与活跃芯片平台总览。 |
+| [`TEAM-GOVERNANCE.zh-CN.md`](TEAM-GOVERNANCE.zh-CN.md)（[English](TEAM-GOVERNANCE.md)） | `2+2` 仓库命名规范、权限隔离、CI 保险丝与入驻流程。 |
+| [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | DCO 1.1 提交签名与协作说明。 |
+| [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md) 与 [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md) | 社区行为准则与安全漏洞私密披露路径。 |
+| [`.github/`](.github/) | 默认 Issue/PR 模板、单人精准 `CODEOWNERS`、Dependabot 与共享 CI 入口。 |
 
----
-
-## 2. 芯片移植规范与许可证隔离边界
-
-- **成对芯片仓库规范**：`<厂商>-<芯片>-bsp`（`Apache-2.0` 用户态硬件适配层）与 `<厂商>-<芯片>-kernel`（`GPL-2.0-only` 纯源码内核与设备树）。
-- **严禁跨仓复制契约**：芯片仓库禁止复制 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 或 [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) 中的通用组件。
-
----
-
-## 3. 快速接入（新芯片仓配置与 DCO 签名）
+## 新芯片仓快速接入
 
 ```yaml
-# 在新芯片仓库的 .github/workflows/ci.yml 中引用跨组织门禁：
+# 在新芯片仓库 .github/workflows/ci.yml 中引用双组织通用门禁
 jobs:
   hygiene:
     uses: PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
 ```
 
 ```bash
-# 本地提交时附带 DCO 1.1 签名：
+# 本地提交附带 DCO 1.1 签名
 git commit -s -m "feat(bsp): add board profile"
 ```
 
----
+> [!TIP]
+> 芯片与机型仓库严禁复制 `PaeoniaOS/core`、`PaeoniaOS/recovery`、`PaeoniaOS/builder`、`PaeoniaOS/gki-sdk`、`PaeoniaOS/ohos-kernel-drivers` 或 `PaeoniaOS/mesa-ohos` 中的跨芯片通用模块。
 
-## 4. 相关仓库
+## 相关链接与协议
 
-- **官方设备文档**：[支持设备总览](https://paeoniaos.com/zh/devices/) 与 [Xiaomi 15S Pro（`dijun`）专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)
-- **双组织治理与设备索引**：[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
-- **现役玄戒 XRING O1 适配仓**：[`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) 与 [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)
-
----
-
-## 5. 开源许可证与合规
-
-- 本仓库治理模板与社区规范文件遵循 [MIT License](LICENSE) 开源。
-- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
-- **项目定位与非官方声明**：PaeoniaOS 并非独立操作系统，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的独立开源项目，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。
+- 文档与主组织：[`paeoniaos.com/zh/devices/`](https://paeoniaos.com/zh/devices/) | [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github)
+- 开源协议：[MIT](LICENSE)。独立开源项目，与任何芯片或设备厂商无隶属关系。
