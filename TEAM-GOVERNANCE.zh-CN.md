@@ -14,12 +14,12 @@
 | `<品牌>-<代号>-firmware` | **永久私有（`Private`）**（无开源许可） | 每台具体机型标配的闭源厂商固件隔离仓（`SHA256SUMS`、提取清单、BYOF 暂存）。**永久保持私有，严禁翻公。** |
 | `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8850`）共同 `maintain`。 |
 
-### 现役芯片团队与在研规模（9 大芯片组 / 13 台确认在研设备）
+### 现役芯片团队与在研规模（8 大芯片组 / 12 台确认在研设备）
 
-`PaeoniaOS-Devices` 当前统筹 **8 个芯片维护团队**，覆盖 **9 大芯片组、13 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
+`PaeoniaOS-Devices` 当前统筹 **8 个芯片维护团队**，覆盖 **8 大芯片组、12 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
 
 - `team-xiaomi-xring-o1`：小米玄戒 `XRING O1`（`dijun`、`jinghu` 与 `@ChaYeWuu` 维护的小米平板 7S Pro 12.5 `violin`）
-- `team-hisilicon-charlotte`：海思麒麟 `Kirin 9000C` / `Kirin T90`（`qingyun-l420x`、`bky-w20n`）
+- `team-hisilicon-charlotte`：海思麒麟 `Kirin 9000C`（`qingyun-l420x`）
 - `team-qualcomm-sm8850`：高通骁龙 `SM8850`（`opd2513`、`aap-an00`，联合维护 `qualcomm-common`）
 - `team-qualcomm-sm8550`：高通骁龙 `SM8550`（`sheng`，联合维护 `qualcomm-common`）
 - `team-qualcomm-sm8250`：高通骁龙 `SM8250` / `SM8250-AC`（`dby-w09`、`elish`，联合维护 `qualcomm-common`）
