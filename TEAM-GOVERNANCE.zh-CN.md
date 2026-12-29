@@ -14,11 +14,11 @@
 | `<品牌>-<代号>-firmware` | **永久私有（`Private`）**（无开源许可） | 每台具体机型标配的闭源厂商固件隔离仓（`SHA256SUMS`、提取清单、BYOF 暂存）。**永久保持私有，严禁翻公。** |
 | `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8850`）共同 `maintain`。 |
 
-### 现役芯片团队与在研规模（9 大芯片组 / 12 台确认在研设备）
+### 现役芯片团队与在研规模（9 大芯片组 / 13 台确认在研设备）
 
-`PaeoniaOS-Devices` 当前统筹 **8 个芯片维护团队**，覆盖 **9 大芯片组、12 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
+`PaeoniaOS-Devices` 当前统筹 **8 个芯片维护团队**，覆盖 **9 大芯片组、13 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
 
-- `team-xiaomi-xring-o1`：小米玄戒 `XRING O1`（`dijun`、`jinghu`）
+- `team-xiaomi-xring-o1`：小米玄戒 `XRING O1`（`dijun`、`jinghu` 与 `@ChaYeWuu` 维护的小米平板 7S Pro 12.5 `violin`）
 - `team-hisilicon-charlotte`：海思麒麟 `Kirin 9000C` / `Kirin T90`（`qingyun-l420x`、`bky-w20n`）
 - `team-qualcomm-sm8850`：高通骁龙 `SM8850`（`opd2513`、`aap-an00`，联合维护 `qualcomm-common`）
 - `team-qualcomm-sm8550`：高通骁龙 `SM8550`（`sheng`，联合维护 `qualcomm-common`）
@@ -40,7 +40,7 @@ PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiL
 
 ## 3. 全员私仓透明互读与分权写权限
 
-- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部私有仓库**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
+- **组织内全员只读透明互看（`@PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部 47 座活跃私有仓库（47/47）**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
 - **写权限严格按芯片团队隔离**：`maintain` 写权限仅授予对应芯片专属团队（`@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>`）与组织 Owner（`@Hi-Jiajun`、`@ljlVink`）；跨代共享仓 `<厂商>-common` 向该厂商全部参与芯片团队联合授 `maintain`。
 - **永久私有后缀红线**：所有 `*-firmware`、`*-dev` 与 `*-private` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`（CI 保险丝自动硬拦截）。
 
