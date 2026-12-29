@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> **把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本组织公开仓库仅存放源码、清单与纯文本设备树叠加层，不托管任何闭源固件或商业系统镜像，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本组织公开仓库仅存放源码、清单与纯文本设备树叠加层，不托管任何闭源固件或商业系统镜像，详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ## `2+2` 仓库分层与工作区同步流程
 
@@ -60,7 +60,7 @@
 <details>
 <summary>重点真机实测口径与 XRING O1 开源 K/U/F 伴生仓</summary>
 
-- **小米 15S Pro（`dijun`）**：Stage 3 硬件适配已在 `Linux 6.18.67-4k` LTS 实机验证 Day-0 `SELinux Enforcing=1`（`neverallow == 0`），详见 [机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun) 与 [硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)。
+- **小米 15S Pro（`dijun`）**：Stage 3 硬件适配已在 Linux `6.18` LTS 基线实机验证 Day-0 `SELinux Enforcing=1`（`neverallow == 0`），详见 [机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun) 与 [硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)。
 - **华为擎云 L420x（`qingyun-l420x`）**：基于未改原厂 UOS `5.10.97` 内核与可选 `ion_compat.c` 实现 Stage 1 CPU/DRM 实时帧，网口 SSH/SCP 为主、`/dev/sdd7` 存数据；原生桌面受阻于 `SA10`，GPU/HVGR 未启动，GPL-3.0 HDI VDI 已排除（[机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)）。
 - **华为 MatePad Air 2024 柔光版（`bky-w20n`）**：Stage 3 双轨 `Kirin T90`（`hisilicon,charlotte`）适配：`Linux 6.18.67-lts` Fix 4-P2（144Hz/HVGR/触控主动笔/Wi-Fi BT/Audio DSP；`sdd87` fail-closed `NO-GO` 默认 `tmpfs`）、`Linux 5.10.43 #20`（H1-B2 TEEOS / `49fbc428` 桥接；相机阶段 2 `0x1005 bit 17` 待收口）与原生 HarmonyOS 7.0 `SLG .130` V2.5（`SELinux Enforcing=1`、人脸解锁、`OmniSU`；7 条 `ThermalHdi` `getattr` AVC 待补）（[机型专题](https://paeoniaos.com/zh/devices/huawei-bky-w20n) | [机型清单](https://github.com/PaeoniaOS/devices/tree/main/devices/huawei/bky-w20n) | [硬件状态表](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/bky-w20n/HARDWARE.zh-CN.md) | [内核仓](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)）。
 - **私有孵化平台**：高通（`SM8850`/`SM8550`/`SM8250`/`SDM660` 及 `qualcomm-common`）、联发科 `MT6855` 与 Apple `A9`（`S8000`/`S8003`，16 KiB 页主线内核已点亮 OHOS 桌面与实验性 PowerVR Vulkan）均处于私有孵化阶段。
@@ -69,8 +69,14 @@
   - [`xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers)（`Apache-2.0` / `MIT` + IPC 隔离 `modem-gpl2/`，U 轨用户态驱动）
   - [`xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware)（`Apache-2.0 OR MIT`，零二进制 F 轨固件安全校验工具）
   - [`xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree)（`GPL-2.0-only` + `MIT` 工具，纯文本设备树）
+  - [`mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun)（`GPL-3.0`，跨同芯 `MT6639` Wi-Fi 7 / LE Audio 研究）
 
 </details>
+
+## 参考资料与致谢
+
+- 厂商开源内核与上游文档：[Xiaomi Kernel OpenSource（MiCode）](https://github.com/MiCode/Xiaomi_Kernel_OpenSource)、[Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/)、[Linux 内核](https://www.kernel.org/)、[OpenHarmony 官网](https://www.openharmony.cn/) 与 [Android GKI](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image)
+- 社区适配参考：[`edk2-msm`（Renegade Project）](https://github.com/edk2-porting/edk2-msm)、[`flyqie/L410-HarmonyOS-Adaptations`](https://github.com/flyqie/L410-HarmonyOS-Adaptations) 与 [paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
 ## 规范与社区
 

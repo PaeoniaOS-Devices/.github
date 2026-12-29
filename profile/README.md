@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system** or distribution. Public repositories here host source code, manifests, and pure-text DeviceTree overlays only, with zero vendor firmware or commercial images. See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system** or distribution. Public repositories here host source code, manifests, and pure-text DeviceTree overlays only, with zero vendor firmware or commercial images. See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ## `2+2` Porting Architecture & Workspace Sync
 
@@ -60,7 +60,7 @@ See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.co
 <details>
 <summary>Hardware verification notes &amp; XRING O1 open-silicon K/U/F companion repos</summary>
 
-- **Xiaomi 15S Pro (`dijun`)**: Stage 3 hardware adaptation with Day-0 `SELinux Enforcing=1` (`neverallow == 0`) verified on `Linux 6.18.67-4k` LTS ([Device Docs](https://paeoniaos.com/devices/xiaomi-dijun) | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)).
+- **Xiaomi 15S Pro (`dijun`)**: Stage 3 hardware adaptation with Day-0 `SELinux Enforcing=1` (`neverallow == 0`) verified on the Linux `6.18` LTS baseline ([Device Docs](https://paeoniaos.com/devices/xiaomi-dijun) | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)).
 - **Huawei Qingyun L420x (`qingyun-l420x`)**: Stage 1 CPU/DRM live frames on unmodified stock UOS `5.10.97` + optional `ion_compat.c`; Ethernet SSH/SCP primary and `/dev/sdd7` data storage; native OHOS desktop blocked at `SA10`, GPU/HVGR not started, GPL-3.0 HDI VDI excluded ([Device Docs](https://paeoniaos.com/devices/huawei-qingyun-l420x)).
 - **Huawei MatePad Air 2024 (Soft Light Edition) (`bky-w20n`)**: Stage 3 dual-track `Kirin T90` (`hisilicon,charlotte`) adaptation: `Linux 6.18.67-lts` Fix 4-P2 (144Hz/HVGR/touch/stylus/Wi-Fi BT/Audio DSP; `sdd87` fail-closed `NO-GO`, `tmpfs` default), `Linux 5.10.43 #20` (H1-B2 TEEOS / `49fbc428` bridge; camera stage 2 `0x1005 bit 17` pending), and native HarmonyOS 7.0 `SLG .130` V2.5 (`SELinux Enforcing=1`, face unlock, `OmniSU`; 7 `ThermalHdi` `getattr` AVCs pending) ([Device Docs](https://paeoniaos.com/devices/huawei-bky-w20n) | [Device Manifest](https://github.com/PaeoniaOS/devices/tree/main/devices/huawei/bky-w20n) | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/bky-w20n/HARDWARE.md) | [Kernel](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)).
 - **Private incubation tracks**: Qualcomm (`SM8850`, `SM8550`, `SM8250`, `SDM660` + `qualcomm-common`), MediaTek `MT6855`, and Apple `A9` (`S8000` / `S8003`, 16 KiB-page mainline kernel booting OHOS desktop with experimental PowerVR Vulkan) are currently incubating privately.
@@ -69,8 +69,14 @@ See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.co
   - [`xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) (`Apache-2.0` / `MIT`, IPC-isolated `modem-gpl2/`, U-Track)
   - [`xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) (`Apache-2.0 OR MIT`, zero-blob F-Track)
   - [`xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) (`GPL-2.0-only` + `MIT` tools, pure-text DeviceTree)
+  - [`mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) (`GPL-3.0`, cross-device `MT6639` Wi-Fi 7 / LE Audio research)
 
 </details>
+
+## References & Credits
+
+- Vendor kernel sources & upstream docs: [Xiaomi Kernel OpenSource (MiCode)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource), [Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/), [Linux Kernel](https://www.kernel.org/), [OpenHarmony](https://www.openharmony.cn/), and [Android GKI](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image)
+- Community bring-up references: [`edk2-msm` (Renegade Project)](https://github.com/edk2-porting/edk2-msm), [`flyqie/L410-HarmonyOS-Adaptations`](https://github.com/flyqie/L410-HarmonyOS-Adaptations), and [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## Policies & Community
 
