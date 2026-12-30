@@ -41,11 +41,11 @@
 
 - **与主组织核心层分离**：跨芯片运行时、图形恢复环境、构建工具与公共驱动池统一位于 [`PaeoniaOS`](https://github.com/PaeoniaOS)；具体芯片平台与机型仓库集中托管于本组织，严禁跨仓复制通用代码。
 - **`2+2` 仓库分层**：每个芯片平台对应 `<厂商>-<芯片>-bsp`（`Apache-2.0`）与 `<厂商>-<芯片>-kernel`（`GPL-2.0-only`）；每台具体机型配套 `<品牌>-<代号>-overlay`（`Apache-2.0`）与永久私有的 `<品牌>-<代号>-firmware` 固件隔离仓；跨代共享用户态模块放在 `<厂商>-common`（如 `qualcomm-common`）。
-- **透明互看与精准审阅**：`PaeoniaOS-Devices/team-all-porters` 对组织内全部 **47/47 座活跃私仓**开放 `triage` 只读互看，写权限（`maintain`）按芯片平台归属各 `team-<厂商>-<芯片>` 团队；全组织 `.github/CODEOWNERS` 统一单人精准归属，需协同审阅时按需手动邀请，避免团队邮件打扰。
+- **透明互看与精准审阅**：`PaeoniaOS-Devices/team-all-porters` 对组织内全部 **51/51 座活跃私仓**开放 `triage` 只读互看，写权限（`maintain`）按芯片平台归属各 `team-<厂商>-<芯片>` 团队；全组织 `.github/CODEOWNERS` 统一单人精准归属，需协同审阅时按需手动邀请，避免团队邮件打扰。
 - **双流派与孵化期门禁**：并列支持原生 OHOS `BUILD.gn` 软链与 **路线 B（本地 BYOF）** 覆层构建；私有孵化仓启用 `reusable-hygiene-gate.yml@main`（`incubation_mode: true`），毕业转公前须经零二进制干净历史导出。
 - **尊重原作者自治**：组织仅初始化干净合规空骨架，各维护者按自身节奏迁入代码并完整保留原始署名。
 
-## 活跃芯片平台（8 芯片平台 / 12 机型）
+## 活跃芯片平台（10 芯片平台 / 14 机型）
 
 完整在研花名册见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)。
 
@@ -53,8 +53,8 @@
 | :--- | :--- | :--- | :--- |
 | **小米玄戒 `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | 小米 15S Pro（`dijun`，Stage 3）、小米平板 7 Ultra（`jinghu`）、小米平板 7S Pro 12.5（`violin`） |
 | **海思麒麟 `Charlotte`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 华为擎云 L420x（`qingyun-l420x`，Stage 1） |
-| **高通骁龙平台** | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-kernel` | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`）、OPPO R11s（`r11s`） |
-| **联发科天玑 `MT6855`** | `mediatek-mt6855-bsp` | `mediatek-mt6855-kernel` | 摩托罗拉 Moto G54 5G（`cancunf`） |
+| **高通骁龙平台** | `qualcomm-{sm8850,sm8750,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` | `qualcomm-{sm8850,sm8750,sm8550,sm8250,sdm660}-kernel` | 一加平板 3 Pro（`opd2513`）、荣耀 WIN（`aap-an00`）、小米 15（`dada`）、小米平板 6S Pro 12.4（`sheng`）、华为 MatePad 11（`dby-w09`）、小米平板 5 Pro（`elish`）、OPPO R11s（`r11s`） |
+| **联发科 `MT6855` / `MT5895`** | `mediatek-{mt6855,mt5895}-bsp` | `mediatek-{mt6855,mt5895}-kernel` | 摩托罗拉 Moto G54 5G（`cancunf`）、小米电视大师 77 英寸 OLED（`tschick`，Stage 0） |
 | **Apple `A9`** | `apple-a9-bsp` | `apple-a9-kernel` | Apple iPhone 6s / 6s Plus（`snowcastle`，Stage 1-2） |
 
 <details>
@@ -62,7 +62,7 @@
 
 - **小米 15S Pro（`dijun`）**：Stage 3 硬件适配已在 Linux `6.18` LTS 基线实机验证 Day-0 `SELinux Enforcing=1`（`neverallow == 0`），详见 [机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun) 与 [硬件驱动总表](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)。
 - **华为擎云 L420x（`qingyun-l420x`）**：基于未改原厂 UOS `5.10.97` 内核与可选 `ion_compat.c` 实现 Stage 1 CPU/DRM 实时帧，网口 SSH/SCP 为主、`/dev/sdd7` 存数据；原生桌面受阻于 `SA10`，GPU/HVGR 未启动，GPL-3.0 HDI VDI 已排除（[机型专题](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x)）。
-- **私有孵化平台**：高通（`SM8850`/`SM8550`/`SM8250`/`SDM660` 及 `qualcomm-common`）、联发科 `MT6855` 与 Apple `A9`（`S8000`/`S8003`，16 KiB 页主线内核已点亮 OHOS 桌面与实验性 PowerVR Vulkan）均处于私有孵化阶段。
+- **私有孵化平台**：高通（`SM8850`/`SM8750`/`SM8550`/`SM8250`/`SDM660` 及 `qualcomm-common`）、联发科（`MT6855`/`MT5895`）与 Apple `A9`（`S8000`/`S8003`，16 KiB 页主线内核已点亮 OHOS 桌面与实验性 PowerVR Vulkan）均处于私有孵化阶段。
 - **玄戒 `XRING O1` 开源伴生仓（`Hi-Jiajun`）**：
   - [`xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)（`GPL-2.0-only`，K 轨内核模块）
   - [`xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers)（`Apache-2.0` / `MIT` + IPC 隔离 `modem-gpl2/`，U 轨用户态驱动）

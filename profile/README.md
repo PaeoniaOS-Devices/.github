@@ -41,11 +41,11 @@
 
 - **Clean split from shared core**: Cross-silicon runtime, recovery, tooling, and driver pools live under [`PaeoniaOS`](https://github.com/PaeoniaOS); chipset and device repositories live here without duplicating shared code.
 - **`2+2` repository layout**: Each chipset family uses `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`). Each device pairs `<brand>-<codename>-overlay` (`Apache-2.0`) with a permanently private `<brand>-<codename>-firmware` quarantine repo. Cross-generation vendor modules share `<vendor>-common` (such as `qualcomm-common`).
-- **Transparent reading & scoped writing**: `PaeoniaOS-Devices/team-all-porters` grants `triage` read visibility across all **47/47 active private repositories**, while `maintain` write access stays scoped to each `team-<vendor>-<soc>`. Every `.github/CODEOWNERS` file assigns single maintainers so teams can be mentioned on demand without org-wide review emails.
+- **Transparent reading & scoped writing**: `PaeoniaOS-Devices/team-all-porters` grants `triage` read visibility across all **51/51 active private repositories**, while `maintain` write access stays scoped to each `team-<vendor>-<soc>`. Every `.github/CODEOWNERS` file assigns single maintainers so teams can be mentioned on demand without org-wide review emails.
 - **Two build workflows**: Supports both the **Native OHOS `BUILD.gn` Symlink** layout and **Route B (Local BYOF)** overlay builds. Private incubation repos run `reusable-hygiene-gate.yml@main` with `incubation_mode: true` and graduate to `Public` only through a clean zero-binary history export.
 - **Maintainer autonomy**: Scaffolds remain empty until each device maintainer chooses to migrate their own code with full original Git authorship.
 
-## Active Silicon Families (8 SoCs / 12 Devices)
+## Active Silicon Families (10 SoCs / 14 Devices)
 
 See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md).
 
@@ -53,8 +53,8 @@ See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.co
 | :--- | :--- | :--- | :--- |
 | **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3), Xiaomi Pad 7 Ultra (`jinghu`), Xiaomi Pad 7S Pro 12.5 (`violin`) |
 | **HiSilicon `Charlotte`** | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1) |
-| **Qualcomm Snapdragon** | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` | `qualcomm-{sm8850,sm8550,sm8250,sdm660}-kernel` | OnePlus Pad 3 Pro (`opd2513`), Honor WIN (`aap-an00`), Xiaomi Pad 6S Pro 12.4 (`sheng`), Huawei MatePad 11 (`dby-w09`), Xiaomi Pad 5 Pro (`elish`), OPPO R11s (`r11s`) |
-| **MediaTek `MT6855`** | `mediatek-mt6855-bsp` | `mediatek-mt6855-kernel` | Motorola Moto G54 5G (`cancunf`) |
+| **Qualcomm Snapdragon** | `qualcomm-{sm8850,sm8750,sm8550,sm8250,sdm660}-bsp` + `qualcomm-common` | `qualcomm-{sm8850,sm8750,sm8550,sm8250,sdm660}-kernel` | OnePlus Pad 3 Pro (`opd2513`), Honor WIN (`aap-an00`), Xiaomi 15 (`dada`), Xiaomi Pad 6S Pro 12.4 (`sheng`), Huawei MatePad 11 (`dby-w09`), Xiaomi Pad 5 Pro (`elish`), OPPO R11s (`r11s`) |
+| **MediaTek `MT6855` / `MT5895`** | `mediatek-{mt6855,mt5895}-bsp` | `mediatek-{mt6855,mt5895}-kernel` | Motorola Moto G54 5G (`cancunf`), Xiaomi Mi TV Master 77 OLED (`tschick`, Stage 0) |
 | **Apple `A9`** | `apple-a9-bsp` | `apple-a9-kernel` | Apple iPhone 6s / 6s Plus (`snowcastle`, Stage 1-2) |
 
 <details>
@@ -62,7 +62,7 @@ See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.co
 
 - **Xiaomi 15S Pro (`dijun`)**: Stage 3 hardware adaptation with Day-0 `SELinux Enforcing=1` (`neverallow == 0`) verified on the Linux `6.18` LTS baseline ([Device Docs](https://paeoniaos.com/devices/xiaomi-dijun) | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)).
 - **Huawei Qingyun L420x (`qingyun-l420x`)**: Stage 1 CPU/DRM live frames on unmodified stock UOS `5.10.97` + optional `ion_compat.c`; Ethernet SSH/SCP primary and `/dev/sdd7` data storage; native OHOS desktop blocked at `SA10`, GPU/HVGR not started, GPL-3.0 HDI VDI excluded ([Device Docs](https://paeoniaos.com/devices/huawei-qingyun-l420x)).
-- **Private incubation tracks**: Qualcomm (`SM8850`, `SM8550`, `SM8250`, `SDM660` + `qualcomm-common`), MediaTek `MT6855`, and Apple `A9` (`S8000` / `S8003`, 16 KiB-page mainline kernel booting OHOS desktop with experimental PowerVR Vulkan) are currently incubating privately.
+- **Private incubation tracks**: Qualcomm (`SM8850`, `SM8750`, `SM8550`, `SM8250`, `SDM660` + `qualcomm-common`), MediaTek (`MT6855`, `MT5895`), and Apple `A9` (`S8000` / `S8003`, 16 KiB-page mainline kernel booting OHOS desktop with experimental PowerVR Vulkan) are currently incubating privately.
 - **Open-Silicon Companion Repos (`Hi-Jiajun`)**:
   - [`xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) (`GPL-2.0-only`, K-Track)
   - [`xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) (`Apache-2.0` / `MIT`, IPC-isolated `modem-gpl2/`, U-Track)
