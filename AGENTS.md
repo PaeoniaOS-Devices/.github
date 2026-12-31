@@ -2,7 +2,7 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS-Devices/.github` (public organization profile, `2+2` silicon team governance rules, and default templates for `PaeoniaOS-Devices`).
-- **Project scope**: PaeoniaOS is **not a standalone OS**. `PaeoniaOS-Devices` organizes per-SoC and per-device bringing-up across `5 public + 51 active private` repos (`10 silicon teams / 10 SoCs / 14 confirmed devices`).
+- **Project scope**: PaeoniaOS is **not a standalone OS**. `PaeoniaOS-Devices` organizes per-SoC and per-device bringing-up across `5 public + 55 active private` repos (`11 silicon teams / 11 SoCs / 15 confirmed devices`).
 - **Status**: Active production governance repository (`MIT` license).
 
 ## 2. Directory Ownership & Key Symbols

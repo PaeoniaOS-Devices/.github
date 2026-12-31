@@ -14,9 +14,9 @@
 | `<品牌>-<代号>-firmware` | **永久私有（`Private`）**（无开源许可） | 每台具体机型标配的闭源厂商固件隔离仓（`SHA256SUMS`、提取清单、BYOF 暂存）。**永久保持私有，严禁翻公。** |
 | `<芯片厂商>-common`（如 `qualcomm-common`） | 私有孵化（`Apache-2.0`） | 同芯片厂商跨代共享的用户态公共模块（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`），由该厂商各芯片团队（如 `team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8750`/`sm8850`）共同 `maintain`。 |
 
-### 现役芯片团队与在研规模（10 大芯片组 / 14 台确认在研设备）
+### 现役芯片团队与在研规模（11 大芯片组 / 15 台确认在研设备）
 
-`PaeoniaOS-Devices` 当前统筹 **10 个芯片维护团队**，覆盖 **10 大芯片组、14 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
+`PaeoniaOS-Devices` 当前统筹 **11 个芯片维护团队**，覆盖 **11 大芯片组、15 台确认在研设备**（完整四件套链接与阶段见 [`PaeoniaOS/devices/PORTING-MATRIX.zh-CN.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.zh-CN.md)）：
 
 - `team-xiaomi-xring-o1`：小米玄戒 `XRING O1`（`dijun`、`jinghu` 与 `@ChaYeWuu` 维护的小米平板 7S Pro 12.5 `violin`）
 - `team-hisilicon-charlotte`：海思麒麟 `Kirin 9000C`（`qingyun-l420x`）
@@ -25,6 +25,7 @@
 - `team-qualcomm-sm8550`：高通骁龙 `SM8550`（`sheng`，联合维护 `qualcomm-common`）
 - `team-qualcomm-sm8250`：高通骁龙 `SM8250` / `SM8250-AC`（`dby-w09`、`elish`，联合维护 `qualcomm-common`）
 - `team-qualcomm-sdm660`：高通骁龙 `SDM660`（`r11s`，联合维护 `qualcomm-common`）
+- `team-mediatek-mt6891`：联发科天玑 `MT6891`（天玑 1100，红米 Note 10 Pro 5G `chopin`）
 - `team-mediatek-mt6855`：联发科天玑 `MT6855`（`cancunf`）
 - `team-mediatek-mt5895`：联发科 `MT5895`（小米电视大师 77 英寸 OLED `tschick`，Stage 0）
 - `team-apple-a9`：Apple `A9`（`S8000` / `S8003`，统一 `snowcastle` 覆盖 iPhone 6s / 6s Plus）
@@ -42,7 +43,7 @@ PaeoniaOS 维持现有三组织架构（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiL
 
 ## 3. 全员私仓透明互读与分权写权限
 
-- **组织内全员只读透明互看（`PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部 51 座活跃私有仓库（51/51）**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
+- **组织内全员只读透明互看（`PaeoniaOS-Devices/team-all-porters`）**：所有活跃设备移植成员统一纳入封闭团队 `team-all-porters`，对 `PaeoniaOS-Devices` 下**全部 55 座活跃私有仓库（55/55）**（含 `*-bsp`、`*-kernel`、`*-overlay`、`*-common`、`*-dev` 与 `*-firmware`）授予 `triage` 只读互看与协作权，方便跨芯片交叉参考与排错。
 - **写权限严格按芯片团队隔离**：`maintain` 写权限仅授予对应芯片专属团队（`@PaeoniaOS-Devices/team-<芯片厂商>-<芯片>`）与组织 Owner（`@Hi-Jiajun`、`@ljlVink`）；跨代共享仓 `<厂商>-common` 向该厂商全部参与芯片团队联合授 `maintain`。
 - **单人精准 `CODEOWNERS` 审阅路由（防全员邮件轰炸红线）**：`PaeoniaOS-Devices` 全组织所有仓库的 `.github/CODEOWNERS` 统一采用**单人精准归属**策略（严禁写入 `@PaeoniaOS-Devices/team-*` 团队自动群发）。单机型 `*-overlay`/`*-firmware` 仓与单机主独占芯片 `*-bsp`/`*-kernel` 仓归口唯一主责人（`* @<Owner>`）；多机型共享芯片 `*-bsp`/`*-kernel` 仓默认 `* @Hi-Jiajun`，并按机型子目录（`/profiles/<品牌>/<代号>/`、`/dts/<品牌>/<代号>/`、`/overlays/<代号>*`）精准归属各自机主；跨代共享仓 `<厂商>-common` 默认 `* @Hi-Jiajun`。各芯片团队完整保留 `maintain` 写权限，需要协同审阅时按需手动 `@` 请审，杜绝全员自动邮件轰炸。
 - **永久私有后缀红线**：所有 `*-firmware`、`*-dev` 与 `*-private` 仓库必须**永久保持 `Private`**，严禁在任何情况下点击 `Make Public`（CI 保险丝自动硬拦截）。
