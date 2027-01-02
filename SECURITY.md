@@ -2,4 +2,10 @@
 
 # Security Policy
 
-Please report security issues in `PaeoniaOS-Devices` hardware adaptation or kernel repositories (such as IPC bounds errors, privilege checks, SELinux policy regressions, or accidental PII exposure) via **GitHub Private Vulnerability Reporting** on the affected repository or [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/security/advisories/new). Hardware security and biometric paths maintain `Fail-Closed` behavior.
+## Scope & Hardware `Fail-Closed` Guarantee
+
+PaeoniaOS preserves Linux kernel memory protections (`KCFI`, `PAC/BTI`, `PAN`), mandatory access control (`SELinux Enforcing=1` via Day-0 or staged enforcement with `neverallow == 0`), and hardware `Fail-Closed` behavior for biometrics and keystore (`HUKS` / `UserAuth` never return forged success tokens when hardware TEE verification is unavailable).
+
+## Reporting a Vulnerability
+
+Please report security bugs in `PaeoniaOS` or `PaeoniaOS-Devices` open-source code (such as IPC bounds checks, ZipSlip/path traversal in package tools, SELinux policy regressions, or accidental PII exposure) via **GitHub Private Vulnerability Reporting** on the affected repository (`Security -> Advisories -> Report a vulnerability`).

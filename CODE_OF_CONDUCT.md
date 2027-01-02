@@ -2,8 +2,15 @@
 
 # Code of Conduct
 
-All repositories under `PaeoniaOS-Devices` uphold the PaeoniaOS Contributor Covenant v2.1 Code of Conduct:
+## Our Pledge
 
-- Keep technical discussions objective, constructive, and grounded in reproducible logs and specifications.
-- Never share links to proprietary ROM dumps, extracted vendor blobs, or unredacted device identifiers (SN/IMEI/MAC).
-- Full text & reporting channel: [`PaeoniaOS/.github/CODE_OF_CONDUCT.md`](https://github.com/PaeoniaOS/.github/blob/main/CODE_OF_CONDUCT.md).
+PaeoniaOS is an engineering-first open-source community aligned with Contributor Covenant v2.1. Keep technical discussions constructive and grounded in reproducible logs, kernel UAPI specifications, and objective measurements — never personal attacks.
+
+## Community Engineering Guidelines
+
+1. **Never Share Proprietary Firmware or Dumps**: Do not post links to proprietary ROM dumps, extracted vendor `.so`/`.ko`/`.ta` blobs, or leaked OEM SDKs in Issues, PRs, or Discussions.
+2. **Zero PII in Diagnostic Logs**: Mask serial numbers, IMEIs, MAC addresses, BSSIDs, and personal workstation paths before sharing `dmesg`, `hilog`, or crash dumps.
+
+## Enforcement & Reporting
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to organization maintainers via [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new) (mark the title with `[Conduct]`). Maintainers will review reports confidentially and take fair corrective action in line with Contributor Covenant v2.1.

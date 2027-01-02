@@ -1,5 +1,5 @@
-# CI Scope — Verifies: PR commit DCO 1.1 metadata, diff size, and area labels via GitHub REST API without running PR code.
-# CI Scope — Does NOT verify: organization governance YAML or BSP/kernel builds.
+# CI Scope — Verifies: PR commit DCO 1.1 metadata, diff size, and area labels via GitHub REST API without running untrusted PR code.
+# CI Scope — Does NOT verify: repository hygiene gates, code compilation, or unit tests.
 name: PR Compliance & Triage Assistant
 
 on:

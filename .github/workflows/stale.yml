@@ -1,10 +1,10 @@
 # CI Scope — Verifies: scheduled 60-day inactivity labeling and 14-day stale close lifecycle for open issues and PRs.
-# CI Scope — Does NOT verify: governance policies, team permissions, or repository hygiene.
+# CI Scope — Does NOT verify: governance schemas, reusable workflows, or repository hygiene.
 name: Stale Issue & PR Lifecycle
 
 on:
   schedule:
-    - cron: "30 2 * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
