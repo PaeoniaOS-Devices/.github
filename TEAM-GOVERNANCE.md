@@ -14,9 +14,9 @@ Every active silicon family and concrete device follows the **2+2 standard layou
 | `<brand>-<codename>-firmware` | **Permanently `Private`** (no OSS license) | Standard per-device proprietary vendor firmware quarantine repository (`SHA256SUMS`, extraction metadata, BYOF staging). **Never flip to Public.** |
 | `<vendor>-common` (e.g., `qualcomm-common`) | Private incubation (`Apache-2.0`) | Cross-generation silicon vendor shared userspace modules (`qrtr-glink`, `audio-spf`, `fastrpc`, `wcn-connectivity`) shared by multiple SoC teams (`team-qualcomm-sdm660`/`sm8250`/`sm8550`/`sm8750`/`sm8850`). |
 
-### Active Silicon Teams & Current Roster (11 Chipsets / 15 Confirmed Devices)
+### Active Silicon Teams & Current Roster
 
-`PaeoniaOS-Devices` currently coordinates **11 silicon maintainer teams** covering **11 chipsets and 15 confirmed active devices** (full links and per-device stages live in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md)):
+`PaeoniaOS-Devices` coordinates per-chipset silicon maintainer teams across all confirmed targets (live chipset/device counts, full `2+2` links, and per-device stages are tracked authoritatively in [`PaeoniaOS/devices/catalog/devices.json`](https://github.com/PaeoniaOS/devices/blob/main/catalog/devices.json) and generated [`PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md)):
 
 - `team-xiaomi-xring-o1`: Xiaomi `XRING O1` (`dijun`, `jinghu`, and Xiaomi Pad 7S Pro 12.5 `violin` maintained by `@ChaYeWuu`)
 - `team-hisilicon-charlotte`: HiSilicon `Kirin 9000C` (`qingyun-l420x`)
@@ -43,7 +43,7 @@ PaeoniaOS keeps the three-organization structure (`PaeoniaOS`, `PaeoniaOS-Device
 
 ## 3. Transparent Read-Only Access & Scoped Write Permissions
 
-- **Organization-Wide Read Transparency (`PaeoniaOS-Devices/team-all-porters`)**: Every active device porter is a member of `team-all-porters` (`closed`), which holds **`triage`** (read, fork, issue/PR triage) access across **all 55 active private repositories (55/55)** in `PaeoniaOS-Devices` (including `*-bsp`, `*-kernel`, `*-overlay`, `*-common`, `*-dev`, and `*-firmware`) so porters can study sibling platforms without friction.
+- **Organization-Wide Read Transparency (`PaeoniaOS-Devices/team-all-porters`)**: Every active device porter is a member of `team-all-porters` (`closed`), which holds **`triage`** (read, fork, issue/PR triage) access across **all active private repositories** in `PaeoniaOS-Devices` (including `*-bsp`, `*-kernel`, `*-overlay`, `*-common`, `*-dev`, and `*-firmware`) so porters can study sibling platforms without friction.
 - **Scoped Write Permissions**: `maintain` write permissions remain scoped strictly to each silicon team (`@PaeoniaOS-Devices/team-<chip-vendor>-<soc>`) and organization Owners (`@Hi-Jiajun`, `@ljlVink`). Cross-generation `<vendor>-common` repositories grant `maintain` to all participating silicon teams for that vendor.
 - **Single-Maintainer `CODEOWNERS` Routing (Anti-Email-Spam Policy)**: Across all repositories in `PaeoniaOS-Devices`, `.github/CODEOWNERS` routes automatic PR reviews strictly to single maintainers rather than `@PaeoniaOS-Devices/team-*` handles. Single-device `*-overlay`/`*-firmware` repos and single-owner SoC `*-bsp`/`*-kernel` repos assign `* @<Owner>`; multi-device shared-SoC `*-bsp`/`*-kernel` repos default to `* @Hi-Jiajun` with per-device path rules (`/profiles/<brand>/<codename>/`, `/dts/<brand>/<codename>/`, `/overlays/<codename>*`) routed to each device maintainer; cross-generation `<vendor>-common` defaults to `* @Hi-Jiajun`. Silicon teams retain full `maintain` permissions and can be manually `@`-mentioned whenever peer review is needed.
 - **Permanent Private Suffix Red Line**: Every `*-firmware`, `*-dev`, and `*-private` repository stays **permanently `Private`** and must **never** be flipped to Public (`Make Public` is strictly prohibited and blocked by CI).
