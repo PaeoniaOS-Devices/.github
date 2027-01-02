@@ -41,13 +41,13 @@
 
 - **Clean split from shared core**: Cross-silicon runtime, recovery, tooling, and driver pools live under [`PaeoniaOS`](https://github.com/PaeoniaOS); chipset and device repositories live here without duplicating shared code.
 - **`2+2` repository layout**: Each chipset family uses `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`). Each device pairs `<brand>-<codename>-overlay` (`Apache-2.0`) with a permanently private `<brand>-<codename>-firmware` quarantine repo. Cross-generation vendor modules share `<vendor>-common` (such as `qualcomm-common`).
-- **Transparent reading & scoped writing**: `PaeoniaOS-Devices/team-all-porters` grants `triage` read visibility across all **55/55 active private repositories**, while `maintain` write access stays scoped to each `team-<vendor>-<soc>`. Every `.github/CODEOWNERS` file assigns single maintainers so teams can be mentioned on demand without org-wide review emails.
+- **Transparent reading & scoped writing**: `PaeoniaOS-Devices/team-all-porters` grants `triage` read visibility across **all active private repositories**, while `maintain` write access stays scoped to each `team-<vendor>-<soc>`. Every `.github/CODEOWNERS` file assigns single maintainers so teams can be mentioned on demand without org-wide review emails.
 - **Two build workflows**: Supports both the **Native OHOS `BUILD.gn` Symlink** layout and **Route B (Local BYOF)** overlay builds. Private incubation repos run `reusable-hygiene-gate.yml@main` with `incubation_mode: true` and graduate to `Public` only through a clean zero-binary history export.
 - **Maintainer autonomy**: Scaffolds remain empty until each device maintainer chooses to migrate their own code with full original Git authorship.
 
-## Active Silicon Families (11 SoCs / 15 Devices)
+## Active Silicon Families
 
-See the full roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md).
+See the authoritative catalog ([`catalog/devices.json`](https://github.com/PaeoniaOS/devices/blob/main/catalog/devices.json)) and generated roster in [`PaeoniaOS/devices/PORTING-MATRIX.md`](https://github.com/PaeoniaOS/devices/blob/main/PORTING-MATRIX.md) for live chipset and device counts.
 
 | Chipset Platform (SoC) | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Devices |
 | :--- | :--- | :--- | :--- |
