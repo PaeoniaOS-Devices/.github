@@ -9,7 +9,7 @@
 - `profile/README.md` & `profile/README.zh-CN.md`: Public `PaeoniaOS-Devices` organization frontpage and active chipset summary.
 - `TEAM-GOVERNANCE.md` & `TEAM-GOVERNANCE.zh-CN.md`: Authoritative `2+2` repository naming (`*-bsp`, `*-kernel`, `*-overlay`, `*-firmware`, `*-dev`, `*-fw-tools`), visibility fuse, and Scheme 1 single-maintainer `CODEOWNERS` rules.
 - `CONTRIBUTING*.md`, `CODE_OF_CONDUCT*.md`, `SECURITY*.md`: Bilingual contribution and security policies.
-- `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`: Org-wide default templates and dependency config.
+- `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`: Org-wide default templates and dependency config (shared templates are synced deterministically from `PaeoniaOS/.github/org-sync/sync-manifest.json` via `scripts/sync_org_templates.py`).
 - `.github/workflows/{hygiene-selfcheck,pr-assistant,stale}.yml`: Callers invoking reusable workflows from `PaeoniaOS/.github@main`.
 
 ## 3. Clean-Container Verified Commands & CI Boundary
